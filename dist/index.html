@@ -1,0 +1,5725 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>梅花心易 · 梅花易数起卦</title>
+  <meta name="description" content="心易起卦：以时间、报数、字数起卦，观体用生克与本互变三卦，解读梅花易数，仅供传统文化体验与娱乐参考。">
+  <meta name="theme-color" content="#f4eee4">
+  <meta name="color-scheme" content="only light">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <script>
+    (function () {
+      var t = 'light';
+      try {
+        var p = localStorage.getItem('meihua.theme.v1');
+        if (p === 'dark') t = 'dark';
+        else if (p === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+/* style.css */
+/* 梅花心易 · 纸墨与梅红 */
+
+:root {
+  /* 站台外观变量，默认值即纸墨梅红配色 */
+  --site-bg: #f4eee4;
+  --site-fg: #2b2520;
+  --site-accent: #a13352;
+  --site-on-accent: #faf2ea;
+  --site-surface: #fbf7ef;
+  --site-muted: #8b7d70;
+  --site-border: #dccfbd;
+  --site-font: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --site-radius: 10px;
+  --site-space: 1;
+  --site-type: 1;
+  --site-motion: 1;
+
+  /* 语义色（浅色主题） */
+  --paper: var(--site-bg);
+  --paper-2: var(--site-surface);
+  --paper-3: color-mix(in srgb, var(--site-surface) 76%, var(--site-bg));
+  --ink: var(--site-fg);
+  --ink-2: color-mix(in srgb, var(--site-fg) 78%, var(--site-bg));
+  --ink-3: var(--site-muted);
+  --line: var(--site-border);
+  --line-2: color-mix(in srgb, var(--site-border) 62%, var(--site-muted));
+  --accent: var(--site-accent);
+  --accent-fill: var(--site-accent);
+  --accent-hover: color-mix(in srgb, var(--site-accent) 86%, #000);
+  --accent-soft: color-mix(in srgb, var(--site-accent) 8%, transparent);
+  --on-accent: var(--site-on-accent);
+  --field: color-mix(in srgb, var(--site-surface) 55%, var(--site-bg));
+  --placeholder: color-mix(in srgb, var(--site-muted) 70%, var(--site-surface));
+  --glow: #fff9f2;
+  --scrim: rgba(26, 18, 20, .42);
+  --shadow-sm: 0 1px 2px rgba(58, 36, 44, .04), 0 4px 14px rgba(58, 36, 44, .05);
+  --shadow-md: 0 12px 34px rgba(48, 30, 36, .12);
+  --shadow-lg: 0 20px 60px rgba(28, 18, 20, .22);
+  /* 断卦吉凶语义色（青绿 / 墨灰 / 赭黄 / 朱红） */
+  --tone-good: #2e7d5b;
+  --tone-good-bg: rgba(46, 125, 91, .10);
+  --tone-ok: #6d6153;
+  --tone-ok-bg: rgba(109, 97, 83, .11);
+  --tone-warn: #9c6418;
+  --tone-warn-bg: rgba(156, 100, 24, .12);
+  --tone-bad: #b23a32;
+  --tone-bad-bg: rgba(178, 58, 50, .10);
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  --sans: var(--site-font);
+  --radius: var(--site-radius);
+  --radius-lg: calc(var(--radius) + 6px);
+  /* 始终只声明浅色方案，避免深色主题把浏览器自带界面（搜索框、自动填充、滚动条等）染黑 */
+  color-scheme: only light;
+}
+
+html[data-theme="dark"] {
+  --paper: #14110e;
+  --paper-2: #1f1a16;
+  --paper-3: #2a231d;
+  --ink: #efe6d8;
+  --ink-2: #c9bca9;
+  --ink-3: #958776;
+  --line: #322a22;
+  --line-2: #4b3f33;
+  --accent: #e0809a;
+  --accent-fill: #b44a64;
+  --accent-hover: color-mix(in srgb, #b44a64 84%, #fff);
+  --accent-soft: rgba(224, 128, 154, .12);
+  --on-accent: #fff5f0;
+  --field: #181410;
+  --placeholder: #6f6457;
+  --glow: #231c16;
+  --scrim: rgba(0, 0, 0, .62);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .35), 0 4px 14px rgba(0, 0, 0, .28);
+  --shadow-md: 0 12px 34px rgba(0, 0, 0, .45);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, .6);
+  --tone-good: #74c19a;
+  --tone-good-bg: rgba(116, 193, 154, .13);
+  --tone-ok: #bfb2a0;
+  --tone-ok-bg: rgba(191, 178, 160, .12);
+  --tone-warn: #dba65e;
+  --tone-warn-bg: rgba(219, 166, 94, .13);
+  --tone-bad: #ee8b7f;
+  --tone-bad-bg: rgba(238, 139, 127, .13);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  background:
+    radial-gradient(1000px 560px at 50% -180px, var(--glow) 0%, transparent 70%),
+    var(--paper);
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.22 0 0 0 0 0.18 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html[data-theme="dark"] body::before { opacity: .22; }
+
+/* ── 顶栏 ── */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.topbar-inner {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+.seal {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1;
+  border-radius: calc(var(--radius) - 1px);
+  flex: none;
+}
+
+.brand-text { min-width: 0; }
+
+h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: calc(21px * var(--site-type, 1));
+  font-weight: 600;
+  letter-spacing: .12em;
+  line-height: 1.25;
+}
+
+.sub {
+  margin: 1px 0 0;
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: .2em;
+}
+
+.icon-btn {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  flex: none;
+  transition:
+    background-color calc(160ms * var(--site-motion, 1)) ease,
+    color calc(160ms * var(--site-motion, 1)) ease,
+    border-color calc(160ms * var(--site-motion, 1)) ease;
+}
+
+.icon-btn svg { width: 20px; height: 20px; display: block; }
+.icon-btn:hover { background: var(--paper-2); color: var(--ink); }
+.icon-btn:active { background: var(--paper-3); }
+.icon-btn[hidden] { display: none; }
+
+.icon-btn-bordered {
+  background: var(--paper-2);
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+.icon-btn-bordered:hover { border-color: var(--line-2); color: var(--ink); background: var(--paper-2); }
+
+/* ── 页面容器与步骤 ── */
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 18px 24px 56px;
+  padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+}
+
+.steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0 auto 28px;
+  padding: 0;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px 5px 6px;
+  border-radius: 999px;
+  transition: background-color .25s ease, color .25s ease;
+}
+
+.steps em {
+  font-style: normal;
+  width: 21px;
+  height: 21px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--serif);
+  color: var(--ink-3);
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+
+.steps li.is-on {
+  background: var(--paper-2);
+  color: var(--ink);
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+}
+
+.steps li.is-on em {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--on-accent);
+}
+
+.steps li.is-done { color: var(--ink-2); }
+
+.steps li.is-done em {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+}
+
+/* ── 阶段切换 ── */
+
+.stage { display: none; max-width: 760px; margin: 0 auto; }
+.stage.is-active { display: block; animation: stageIn .45s cubic-bezier(.2, .7, .3, 1) both; }
+
+@keyframes stageIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ── 提问 ── */
+
+#stage-ask { max-width: 600px; }
+#stage-result { max-width: 820px; }
+
+.ask-hero { text-align: center; margin: 8px 0 24px; }
+
+.kicker {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  font-size: 12px;
+  letter-spacing: .18em;
+  color: var(--accent);
+}
+
+.ask-title {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: clamp(calc(28px * var(--site-type, 1)), 5vw, calc(38px * var(--site-type, 1)));
+  font-weight: 600;
+  letter-spacing: .05em;
+  line-height: 1.3;
+}
+
+.ask-sub {
+  margin: 0 auto;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--ink-2);
+  max-width: 30em;
+}
+
+.ask-box {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 16px 16px 14px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.ask-box:focus-within { border-color: var(--line-2); box-shadow: var(--shadow-md); }
+
+textarea#question {
+  display: block;
+  width: 100%;
+  border: none;
+  background: transparent;
+  resize: vertical;
+  min-height: 92px;
+  font: inherit;
+  font-size: 16.5px;
+  line-height: 1.8;
+  color: var(--ink);
+  outline: none;
+  padding: 0;
+}
+
+textarea::placeholder { color: var(--placeholder); }
+
+.ask-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.char-count {
+  font-size: 12px;
+  color: var(--ink-3);
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ask-tip {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ink-3);
+  letter-spacing: .03em;
+}
+
+.how {
+  margin-top: 18px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 0 18px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.how summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--ink);
+}
+
+.how summary::-webkit-details-marker { display: none; }
+
+.how summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-right: 1.5px solid var(--ink-3);
+  border-bottom: 1.5px solid var(--ink-3);
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform .2s ease;
+}
+
+.how[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.how[open] summary { padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+
+.how p { margin: 12px 0; line-height: 1.9; }
+.how p:last-child { margin-bottom: 16px; }
+.how b { color: var(--ink); font-weight: 600; }
+
+.note {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-3);
+  letter-spacing: .03em;
+  line-height: 1.7;
+}
+
+/* ── 按钮（平哑光） ── */
+
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .14em;
+  padding: 12px 28px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background-color calc(160ms * var(--site-motion, 1)) ease,
+    color calc(160ms * var(--site-motion, 1)) ease,
+    border-color calc(160ms * var(--site-motion, 1)) ease,
+    opacity calc(160ms * var(--site-motion, 1)) ease,
+    transform calc(120ms * var(--site-motion, 1)) ease;
+}
+
+.btn:active:not(:disabled) { transform: scale(.98); }
+.btn:disabled { cursor: not-allowed; }
+
+.btn-primary { background: var(--ink); color: var(--paper-2); }
+.btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 86%, var(--paper-2)); }
+
+.btn-accent { background: var(--accent-fill); color: var(--on-accent); }
+.btn-accent:hover:not(:disabled) { background: var(--accent-hover); }
+.btn-accent:disabled { background: color-mix(in srgb, var(--ink) 9%, var(--paper-2)); color: var(--ink-3); }
+
+.btn-ghost { background: var(--paper-3); color: var(--ink); }
+.btn-ghost:hover:not(:disabled) { background: color-mix(in srgb, var(--paper-3) 88%, var(--ink)); }
+.btn-ghost:disabled { opacity: .5; }
+
+.btn-sm { padding: 9px 18px; font-size: 13.5px; letter-spacing: .1em; border-radius: calc(var(--radius) - 2px); }
+.btn[hidden] { display: none; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+textarea:focus-visible { outline: none; }
+.ask-box:focus-within { border-color: var(--line-2); }
+
+/* ── 起卦方式 ── */
+
+.method-card {
+  margin-top: 14px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.method-head { margin-bottom: 10px; }
+
+.method-tabs { width: 100%; }
+.method-tabs .seg-btn { padding: 9px 6px; font-size: 13.5px; }
+
+.method-panel { margin-top: 14px; }
+.method-panel[hidden] { display: none; }
+
+.m-label {
+  display: block;
+  margin: 0 0 7px 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: var(--ink-2);
+}
+
+.m-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 1px);
+  outline: none;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.m-input::placeholder { color: var(--placeholder); }
+.m-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.m-input:focus-visible { outline: none; }
+
+html[data-theme="dark"] #time-input::-webkit-calendar-picker-indicator { filter: invert(.8); }
+
+.time-row { display: flex; align-items: stretch; gap: 8px; }
+.time-row .m-input { flex: 1; }
+.time-row .btn { flex: none; padding: 0 16px; border-color: var(--line); letter-spacing: .06em; }
+
+.m-hint {
+  margin: 8px 2px 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+
+.preview-box {
+  margin-top: 10px;
+  padding: 9px 12px;
+  background: var(--field);
+  border: 1px dashed var(--line-2);
+  border-radius: calc(var(--radius) - 1px);
+}
+
+.pv-main {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--ink);
+}
+
+.pv-sub {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  word-break: break-word;
+}
+
+.pv-main + .pv-sub { margin-top: 3px; }
+.pv-sub.is-empty { color: var(--ink-3); }
+
+.num-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.num-head .m-label { margin: 0; }
+.num-mode { flex: none; padding: 2px; }
+.num-mode .seg-btn { padding: 4px 12px; font-size: 12.5px; }
+
+.num-grid { display: flex; gap: 8px; }
+
+.num-field { flex: 1; min-width: 0; }
+.num-field[hidden] { display: none; }
+
+.num-field > span {
+  display: block;
+  margin: 0 0 5px 2px;
+  font-size: 12px;
+  color: var(--ink-3);
+  letter-spacing: .03em;
+}
+
+.num-tools {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.num-tools .m-hint { flex: 1; margin: 0; }
+.num-tools .btn { flex: none; padding: 7px 13px; font-size: 12.5px; letter-spacing: .04em; border-color: var(--line); }
+
+.method-err {
+  margin: 10px 2px 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--tone-bad);
+}
+
+.method-err:empty { display: none; }
+
+#btn-go { margin-top: 14px; }
+
+.btn-block { width: 100%; padding: 13px 20px; }
+/* ── 结果 ── */
+
+.result-head { text-align: center; margin-bottom: 22px; }
+
+.stamp {
+  display: inline-block;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font-family: var(--serif);
+  font-size: 17px;
+  letter-spacing: .3em;
+  padding: 5px 8px 5px 17px;
+  border-radius: 8px;
+  transform: rotate(-2deg);
+  animation: stampIn .45s cubic-bezier(.2, 1.4, .4, 1) both;
+}
+
+@keyframes stampIn {
+  from { opacity: 0; transform: scale(1.6) rotate(-12deg); }
+  to { opacity: 1; transform: scale(1) rotate(-2deg); }
+}
+
+.r-question {
+  margin: 14px auto 0;
+  max-width: 40em;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-3);
+  word-break: break-word;
+}
+.r-question span { color: var(--ink-2); }
+
+.r-meta {
+  margin: 8px auto 0;
+  max-width: 44em;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-3);
+  letter-spacing: .03em;
+  word-break: break-word;
+}
+
+.hex-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+.hex-card {
+  min-width: 0;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 14px 14px 13px;
+  box-shadow: var(--shadow-sm);
+  animation: cardIn .5s cubic-bezier(.2, .7, .3, 1) both;
+}
+
+.hex-card.stage-hu { animation-delay: .06s; }
+.hex-card.stage-bian { animation-delay: .12s; }
+
+.hex-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 9px;
+}
+
+.hex-role {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.hex-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hex-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: calc(20px * var(--site-type, 1));
+  font-weight: 600;
+  letter-spacing: .08em;
+  line-height: 1.35;
+}
+
+.hex-glyph {
+  font-size: 23px;
+  line-height: 1.2;
+  color: var(--ink-3);
+  opacity: .5;
+}
+
+.hex-sub {
+  margin: 2px 0 11px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  letter-spacing: .06em;
+}
+
+.hex-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.hline {
+  display: grid;
+  grid-template-columns: 32px 1fr 15px;
+  align-items: center;
+  gap: 8px;
+}
+
+.h-tag {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  font-family: var(--serif);
+}
+
+.hline.moving .h-tag { color: var(--accent); font-weight: 600; }
+
+.h-bar { display: flex; gap: 10px; }
+
+.h-bar i {
+  flex: 1;
+  height: 6px;
+  background: var(--ink);
+  border-radius: 2px;
+}
+
+.hline.yang .h-bar i:nth-child(2) { display: none; }
+.hline.moving .h-bar i { background: var(--accent); }
+
+.h-mark {
+  font-size: 10.5px;
+  font-family: var(--sans);
+  font-weight: 600;
+  color: var(--accent);
+  text-align: center;
+  line-height: 1;
+}
+
+.hex-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+.tri-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  line-height: 1.65;
+  white-space: nowrap;
+}
+
+.tri-chip b {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tri-chip i { font-style: normal; font-size: 11px; opacity: .78; }
+.tri-ti { background: var(--accent-soft); color: var(--accent); }
+.tri-yong { background: var(--paper-3); color: var(--ink-2); }
+
+/* 吉凶语义色 */
+
+.tone-good { --tone: var(--tone-good); --tone-bg: var(--tone-good-bg); }
+.tone-ok { --tone: var(--tone-ok); --tone-bg: var(--tone-ok-bg); }
+.tone-warn { --tone: var(--tone-warn); --tone-bg: var(--tone-warn-bg); }
+.tone-bad { --tone: var(--tone-bad); --tone-bg: var(--tone-bad-bg); }
+
+.rel-tag {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--tone-bg, var(--paper-3));
+  color: var(--tone, var(--ink-2));
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* 体用断卦 */
+
+.verdict-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: calc(var(--radius) + 2px);
+  background: var(--tone-bg);
+  border: 1px solid color-mix(in srgb, var(--tone) 22%, transparent);
+}
+
+.verdict-seal {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--paper-2);
+  border: 1.5px solid color-mix(in srgb, var(--tone) 55%, transparent);
+  color: var(--tone);
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1;
+}
+
+.verdict-body { min-width: 0; }
+
+.verdict-cap {
+  margin: 0 0 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  color: var(--tone);
+}
+
+.verdict-text {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.verdict-combo {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+
+.duan-rows { margin-top: 6px; }
+
+.duan-row {
+  padding: 12px 0 11px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.duan-row:last-child { border-bottom: none; padding-bottom: 2px; }
+
+.duan-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.duan-stage {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--ink);
+}
+
+.duan-stage em {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: .08em;
+  color: var(--ink-3);
+  margin-left: 7px;
+}
+
+.duan-pair {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.duan-pair b {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.duan-pair i { font-style: normal; color: var(--ink-3); }
+
+.duan-desc {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--ink-2);
+}
+
+.season-strip {
+  margin-top: 10px;
+  padding: 11px 13px;
+  border-radius: calc(var(--radius) - 1px);
+  background: var(--field);
+  border: 1px solid var(--line);
+}
+
+.season-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: var(--ink-2);
+}
+
+.season-cap {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: var(--ink-3);
+  margin-right: 1px;
+}
+
+.season-chip {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.season-desc {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+
+.reading {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  margin-bottom: calc(14px * var(--site-space, 1));
+  box-shadow: var(--shadow-sm);
+  animation: cardIn .5s .18s cubic-bezier(.2, .7, .3, 1) both;
+}
+
+.method-label {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: .12em;
+}
+
+.quotes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 10px 0 0;
+}
+
+.quote {
+  margin: 0;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  padding: 12px 16px;
+}
+
+.q-src {
+  margin: 0 0 5px;
+  font-size: 11.5px;
+  color: var(--accent);
+  letter-spacing: .08em;
+}
+
+.q-flag {
+  font-style: normal;
+  margin-left: 8px;
+  font-size: 10px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 0 4px;
+  letter-spacing: .08em;
+}
+
+.q-text {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: calc(17px * var(--site-type, 1));
+  line-height: 1.9;
+  color: var(--ink);
+}
+
+.method-text {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--ink-3);
+}
+
+.plain-block { margin-top: 14px; }
+.reading > .plain-block:first-child { margin-top: 0; }
+
+.sec-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: var(--ink-3);
+}
+
+.sec-title span {
+  margin-left: 8px;
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+  opacity: .85;
+}
+
+.plain {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.classic-block {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+}
+
+.plain p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.95;
+  color: var(--ink-2);
+}
+
+.plain strong {
+  color: var(--ink);
+  font-weight: 600;
+  font-family: var(--serif);
+  letter-spacing: .03em;
+}
+
+.plain p:empty { display: none; }
+
+.record {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 0 18px;
+  margin-bottom: 18px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  box-shadow: var(--shadow-sm);
+  animation: cardIn .5s .3s cubic-bezier(.2, .7, .3, 1) both;
+}
+
+.record summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--ink-2);
+}
+
+.record summary::-webkit-details-marker { display: none; }
+
+.record summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-right: 1.5px solid var(--ink-3);
+  border-bottom: 1.5px solid var(--ink-3);
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform .2s ease;
+}
+
+.record[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.record[open] summary { border-bottom: 1px dashed var(--line); }
+
+.record ol {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0 0 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.record li {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.rec-k { color: var(--ink-3); letter-spacing: .04em; }
+.rec-v { min-width: 0; word-break: break-word; }
+
+.result-actions { display: flex; gap: 12px; }
+.result-actions .btn { flex: 1; padding: 13px 20px; }
+
+.site-foot {
+  position: relative;
+  z-index: 1;
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: var(--ink-3);
+  text-align: center;
+  letter-spacing: .04em;
+}
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 14px);
+  max-width: calc(100vw - 40px);
+  text-align: center;
+  background: var(--ink);
+  color: var(--paper-2);
+  font-size: 13px;
+  letter-spacing: .08em;
+  padding: 10px 22px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease;
+  z-index: 60;
+}
+
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ── AI 深度解读 ── */
+
+.ai-card { animation-delay: .26s; }
+
+.ai-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ai-link {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 2px 2px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+  cursor: pointer;
+  border-bottom: 1px dashed var(--line-2);
+  transition:
+    color calc(160ms * var(--site-motion, 1)) ease,
+    border-color calc(160ms * var(--site-motion, 1)) ease;
+}
+
+.ai-link:hover { color: var(--accent); border-color: var(--accent); }
+
+.ai-hint {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--ink-2);
+}
+
+.ai-actions { margin-top: 14px; }
+.ai-actions .btn { width: 100%; }
+
+.ai-output {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+
+.ai-output[hidden] { display: none; }
+
+.ai-text {
+  font-size: 14px;
+  line-height: 1.95;
+  color: var(--ink-2);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ai-text.is-streaming::after {
+  content: "▍";
+  margin-left: 2px;
+  color: var(--accent);
+  animation: aiBlink 1s steps(1) infinite;
+}
+
+.ai-text.is-streaming:empty::after {
+  content: "正在思考，马上就好…▍";
+  color: var(--ink-3);
+}
+
+@keyframes aiBlink { 50% { opacity: 0; } }
+
+.ai-error {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--accent);
+}
+
+.ai-error:empty { display: none; }
+
+.ai-footnote {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.ai-footnote:empty { display: none; }
+
+/* ── AI 追问 ── */
+
+.ai-thread {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ai-thread[hidden] { display: none; }
+
+.ai-turn { display: flex; flex-direction: column; gap: 8px; }
+
+.ai-q {
+  margin: 0;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 8px 13px;
+  background: var(--paper-3);
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.ai-q-tag {
+  display: inline-block;
+  margin-right: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--accent);
+}
+
+.ai-turn-note {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+
+.ai-follow {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+
+.ai-follow[hidden] { display: none; }
+
+.ai-follow-label {
+  display: block;
+  margin: 0 0 8px 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: var(--ink-2);
+}
+
+.ai-follow-box { display: flex; align-items: flex-end; gap: 8px; }
+
+.ai-follow-box textarea {
+  flex: 1;
+  min-width: 0;
+  display: block;
+  min-height: 42px;
+  max-height: 108px;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 1px);
+  resize: none;
+  outline: none;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.ai-follow-box textarea::placeholder { color: var(--placeholder); }
+.ai-follow-box textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.ai-follow-box textarea:focus-visible { outline: none; }
+.ai-follow-box textarea:disabled { opacity: .6; cursor: not-allowed; }
+
+.ai-follow-box .btn {
+  flex: none;
+  height: 42px;
+  padding: 0 18px;
+  letter-spacing: .1em;
+}
+
+.ai-follow-err {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--accent);
+}
+
+.ai-follow-err:empty { display: none; }
+
+/* ── 历史卦例 ── */
+
+.history-entry {
+  width: 100%;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color calc(150ms * var(--site-motion, 1)) ease,
+    border-color calc(150ms * var(--site-motion, 1)) ease;
+}
+
+.history-entry:hover {
+  background: color-mix(in srgb, var(--ink) 4%, var(--paper-2));
+  border-color: var(--line-2);
+}
+
+.history-entry[hidden] { display: none; }
+
+.he-icon {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+}
+
+.he-icon svg,
+.he-chevron svg { width: 17px; height: 17px; display: block; }
+
+.he-label { flex: 1; }
+
+.he-count {
+  flex: none;
+  min-width: 20px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.he-count:empty { display: none; }
+
+.he-chevron {
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+}
+
+.history-note {
+  margin: 2px 2px 12px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.history-list[hidden] { display: none; }
+
+.history-item {
+  display: flex;
+  align-items: stretch;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color calc(150ms * var(--site-motion, 1)) ease;
+}
+
+.history-item:hover { border-color: var(--line-2); }
+
+.history-open {
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color calc(150ms * var(--site-motion, 1)) ease;
+}
+
+.history-open:hover { background: color-mix(in srgb, var(--ink) 4%, var(--paper-2)); }
+
+.hi-q {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+
+.hi-meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
+.hi-hex {
+  color: var(--ink-2);
+  font-weight: 500;
+  letter-spacing: .03em;
+}
+
+.hi-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--paper-3);
+  font-size: 11px;
+  letter-spacing: .04em;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+
+.hi-tag-ai { background: var(--accent-soft); color: var(--accent); }
+
+.history-del {
+  flex: none;
+  width: 46px;
+  appearance: none;
+  background: none;
+  border: none;
+  border-left: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition:
+    color calc(150ms * var(--site-motion, 1)) ease,
+    background-color calc(150ms * var(--site-motion, 1)) ease;
+}
+
+.history-del:hover { color: var(--accent); background: var(--accent-soft); }
+.history-del svg { width: 17px; height: 17px; display: block; }
+
+.history-empty {
+  padding: 34px 12px 20px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.history-empty[hidden] { display: none; }
+.history-empty p { margin: 0; }
+
+.history-empty .history-empty-sub {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+
+/* ── 设置面板 ── */
+
+.sheet {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(400px, 100vw);
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.sheet[open] { display: flex; }
+
+.sheet::backdrop {
+  background: var(--scrim);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+.sheet-panel {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border-left: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  animation: sheetIn .28s cubic-bezier(.2, .7, .3, 1) both;
+}
+
+@keyframes sheetIn {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 14px 8px;
+  padding-top: calc(14px + env(safe-area-inset-top, 0px));
+}
+
+.sheet-head h3 {
+  flex: 1;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-align: left;
+}
+
+.sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 18px 24px;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+.sheet-body[hidden] { display: none; }
+
+.set-section { margin-top: 18px; }
+.set-section:first-child { margin-top: 6px; }
+
+.set-label {
+  margin: 0 0 8px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: var(--ink-3);
+}
+
+.set-card {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.set-row { width: 100%; padding: 13px 14px; }
+.set-col { display: flex; flex-direction: column; gap: 10px; }
+
+.set-row-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.set-row-desc {
+  display: block;
+  margin: 3px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-3);
+  word-break: break-word;
+}
+
+.set-row-desc.is-on { color: var(--accent); }
+
+.set-row-btn {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color calc(150ms * var(--site-motion, 1)) ease;
+}
+
+.set-row-btn:hover { background: color-mix(in srgb, var(--ink) 4%, var(--paper-2)); }
+.set-row-btn:active { background: color-mix(in srgb, var(--ink) 7%, var(--paper-2)); }
+
+.set-row-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+.set-row-icon {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: calc(var(--radius) - 1px);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.set-row-text { min-width: 0; }
+.set-row-text .set-row-title { display: block; }
+
+.set-row-chevron { flex: none; color: var(--ink-3); display: grid; place-items: center; }
+.set-row-chevron svg { width: 18px; height: 18px; display: block; }
+
+.set-hint {
+  margin: 8px 4px 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+
+.segmented {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: calc(var(--radius) - 1px);
+  background: var(--field);
+  border: 1px solid var(--line);
+}
+
+.seg-btn {
+  flex: 1;
+  appearance: none;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-3);
+  padding: 8px 6px;
+  border-radius: calc(var(--radius) - 4px);
+  cursor: pointer;
+  transition:
+    background-color calc(160ms * var(--site-motion, 1)) ease,
+    color calc(160ms * var(--site-motion, 1)) ease;
+}
+
+.seg-btn:hover { color: var(--ink); }
+.seg-btn.is-on { background: var(--ink); color: var(--paper-2); font-weight: 600; }
+
+.ai-form-note {
+  margin: 2px 2px 16px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--ink-3);
+}
+
+.ai-field { display: block; margin-bottom: 13px; }
+
+.ai-field > span,
+.ai-field-label {
+  display: block;
+  margin: 0 0 6px 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: var(--ink-2);
+}
+
+.ai-field input,
+.ai-field select {
+  width: 100%;
+  font: inherit;
+  font-size: 14.5px;
+  color: var(--ink);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 1px);
+  padding: 11px 12px;
+  outline: none;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.ai-field input::placeholder { color: var(--placeholder); }
+
+.ai-field input:focus,
+.ai-field select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.ai-field input:focus-visible,
+.ai-field select:focus-visible { outline: none; }
+
+.select-wrap { position: relative; display: block; }
+
+.select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--ink-3);
+  border-bottom: 1.5px solid var(--ink-3);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.ai-field select { appearance: none; -webkit-appearance: none; padding-right: 36px; cursor: pointer; }
+
+.ai-model-row { display: flex; align-items: stretch; gap: 8px; }
+.ai-model-row input { flex: 1; width: auto; min-width: 0; }
+
+.ai-model-refresh {
+  flex: none;
+  gap: 6px;
+  padding-top: 0;
+  padding-bottom: 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  border-color: var(--line);
+  white-space: nowrap;
+}
+
+.ai-model-refresh:disabled { opacity: 1; color: var(--ink-3); background: var(--paper-3); }
+.ai-model-refresh-icon { width: 15px; height: 15px; flex: none; display: block; }
+.ai-model-refresh.is-loading .ai-model-refresh-icon { animation: modelSpin .9s linear infinite; }
+
+@keyframes modelSpin {
+  to { transform: rotate(360deg); }
+}
+
+.model-note {
+  margin: 2px 2px 12px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--ink-3);
+}
+
+.model-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 1px);
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.model-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.model-search svg { width: 16px; height: 16px; flex: none; color: var(--ink-3); display: block; }
+
+.model-search input {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  padding: 10px 0;
+  outline: none;
+}
+
+.model-search input::placeholder { color: var(--placeholder); }
+.model-search input:focus-visible { outline: none; }
+
+.model-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.model-list[hidden] { display: none; }
+
+.model-opt {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+  text-align: left;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 1px);
+  cursor: pointer;
+  transition:
+    background-color calc(150ms * var(--site-motion, 1)) ease,
+    border-color calc(150ms * var(--site-motion, 1)) ease;
+}
+
+.model-opt:hover { border-color: var(--line-2); background: color-mix(in srgb, var(--ink) 4%, var(--paper-2)); }
+.model-opt:active { background: color-mix(in srgb, var(--ink) 7%, var(--paper-2)); }
+.model-opt.is-on { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+
+.mo-name { min-width: 0; overflow-wrap: anywhere; }
+
+.mo-tag {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.model-empty { padding: 26px 10px 18px; text-align: center; }
+.model-empty[hidden] { display: none; }
+.model-empty p { margin: 0; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.model-empty .model-empty-sub { margin-top: 6px; font-size: 12.5px; font-weight: 400; line-height: 1.7; color: var(--ink-3); }
+
+.ai-form-err {
+  margin: 2px 2px 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--accent);
+}
+
+.ai-form-err:empty { display: none; }
+
+.ai-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.ai-form-spacer { flex: 1; }
+
+/* ── 响应式 ── */
+
+@media (max-width: 760px) {
+  .topbar-inner { padding-left: 16px; padding-right: 16px; }
+  .seal { width: 38px; height: 38px; font-size: 21px; }
+  h1 { font-size: calc(19px * var(--site-type, 1)); }
+
+  .page {
+    padding: 14px 16px 44px;
+    padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .steps { gap: 4px; margin-bottom: 22px; font-size: 12px; }
+  .steps li { padding: 4px 10px 4px 5px; gap: 6px; }
+
+  .ask-hero { margin-top: 4px; }
+  .ask-tip { display: none; }
+
+  .method-card { padding: 14px; }
+  .num-head { flex-wrap: wrap; }
+  .time-row .btn { padding: 0 14px; }
+
+  .hex-row { grid-template-columns: 1fr; gap: 10px; }
+  .hex-card { padding: 14px 16px 13px; }
+
+  .verdict-box { gap: 12px; padding: 12px 13px; }
+  .verdict-seal { width: 54px; height: 54px; font-size: 19px; border-radius: 14px; }
+
+  .reading { padding: 18px 16px; }
+  .q-text { font-size: 16px; }
+  .result-actions { flex-direction: column; }
+  .result-actions .btn { padding: 13px 18px; }
+
+  .sheet {
+    inset: auto 0 0 0;
+    width: 100vw;
+    height: auto;
+    max-height: 90dvh;
+  }
+
+  .sheet-panel {
+    height: auto;
+    max-height: 90dvh;
+    border-left: none;
+    border-top: 1px solid var(--line);
+    border-radius: calc(var(--radius-lg) + 6px) calc(var(--radius-lg) + 6px) 0 0;
+    animation: sheetUp .28s cubic-bezier(.2, .7, .3, 1) both;
+  }
+
+  @keyframes sheetUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .sheet-head { padding: 10px 12px 6px; }
+  .sheet-body { padding-left: 16px; padding-right: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001s !important;
+    animation-delay: 0s !important;
+    transition-duration: .001s !important;
+  }
+}
+
+</style>
+  <link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="seal" aria-hidden="true">梅</span>
+        <div class="brand-text">
+          <h1>梅花心易</h1>
+          <p class="sub">梅花易数 · 心易起卦</p>
+        </div>
+      </div>
+      <button id="btn-settings" class="icon-btn icon-btn-bordered" type="button" aria-label="设置" title="设置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="page">
+    <ol class="steps" aria-label="步骤">
+      <li class="is-on"><em>一</em>默念所问</li>
+      <li><em>二</em>依数起卦</li>
+      <li><em>三</em>体用断卦</li>
+    </ol>
+
+    <main>
+      <section id="stage-ask" class="stage is-active">
+        <div class="ask-hero">
+          <p class="kicker">一事一占 · 心诚则灵</p>
+          <h2 class="ask-title">你想问什么？</h2>
+          <p class="ask-sub">静心凝神，将所疑之事默念于心；再依时间、报数或字数起卦，观体用生克以断吉凶。</p>
+        </div>
+        <div class="ask-box">
+          <textarea id="question" maxlength="100" rows="3" placeholder="例如：这次工作变动是否值得把握？" aria-label="所要问的事"></textarea>
+          <div class="ask-foot">
+            <span id="char-count" class="char-count">0 / 100</span>
+            <span class="ask-tip">问得越具体，卦意越分明</span>
+          </div>
+        </div>
+
+        <div class="method-card">
+          <div class="method-head">
+            <p class="sec-title">起卦方式 <span>择一而行</span></p>
+          </div>
+          <div class="segmented method-tabs" role="radiogroup" aria-label="起卦方式">
+            <button type="button" class="seg-btn is-on" role="radio" aria-checked="true" data-method-choice="time">时间起卦</button>
+            <button type="button" class="seg-btn" role="radio" aria-checked="false" data-method-choice="numbers">报数起卦</button>
+            <button type="button" class="seg-btn" role="radio" aria-checked="false" data-method-choice="chars">字数起卦</button>
+          </div>
+
+          <div class="method-panel" id="panel-time">
+            <label class="m-label" for="time-input">起卦时刻</label>
+            <div class="time-row">
+              <input id="time-input" class="m-input" type="datetime-local" step="60" min="1900-01-31T00:00" max="2100-12-31T23:59">
+              <button id="btn-now" class="btn btn-ghost btn-sm" type="button">此刻</button>
+            </div>
+            <p class="m-hint">以此刻的农历年支、月、日、时辰入卦；晚子时（23 点后）按次日论。</p>
+            <div class="preview-box" aria-live="polite">
+              <p class="pv-main" id="time-pv-main"></p>
+              <p class="pv-sub" id="time-pv-sub"></p>
+            </div>
+          </div>
+
+          <div class="method-panel" id="panel-numbers" hidden>
+            <div class="num-head">
+              <span class="m-label">心中默念所问，随口报数</span>
+              <div class="segmented num-mode" role="radiogroup" aria-label="报数个数">
+                <button type="button" class="seg-btn is-on" role="radio" aria-checked="true" data-num-mode="two">两数</button>
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-num-mode="three">三数</button>
+              </div>
+            </div>
+            <div class="num-grid">
+              <label class="num-field">
+                <span>上卦之数</span>
+                <input id="num-a" class="m-input" type="text" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="如 12" aria-label="上卦之数">
+              </label>
+              <label class="num-field">
+                <span>下卦之数</span>
+                <input id="num-b" class="m-input" type="text" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="如 34" aria-label="下卦之数">
+              </label>
+              <label class="num-field" id="num-c-field" hidden>
+                <span>动爻之数</span>
+                <input id="num-c" class="m-input" type="text" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="如 5" aria-label="动爻之数">
+              </label>
+            </div>
+            <div class="num-tools">
+              <p class="m-hint" id="num-hint">两数起卦：前数取上卦、后数取下卦，两数之和除 6 取动爻。</p>
+              <button id="btn-rand-num" class="btn btn-ghost btn-sm" type="button">随机报数</button>
+            </div>
+            <div class="preview-box" aria-live="polite">
+              <p class="pv-sub is-empty" id="num-preview"></p>
+            </div>
+          </div>
+
+          <div class="method-panel" id="panel-chars" hidden>
+            <label class="m-label" for="chars-input">心念一句话或几个字</label>
+            <input id="chars-input" class="m-input" type="text" autocomplete="off" maxlength="40" placeholder="如：梅花易数" spellcheck="false">
+            <p class="m-hint">去标点空格后计数：字数平分取上下卦（少一字为上、多一字为下），动爻取字数加时辰数除 6 的余数。</p>
+            <div class="preview-box" aria-live="polite">
+              <p class="pv-sub is-empty" id="chars-preview"></p>
+            </div>
+          </div>
+
+          <p class="method-err" id="method-err" role="alert"></p>
+          <button id="btn-go" class="btn btn-accent btn-block" type="button" disabled>起卦</button>
+        </div>
+
+        <details class="how">
+          <summary>梅花易数怎么起卦？</summary>
+          <p><b>先天八卦数</b>：乾一、兑二、离三、震四、巽五、坎六、艮七、坤八。取卦时总数除 8 取余数，整除取坤（八）；定动爻时总数除 6 取余数，整除取第六爻。</p>
+          <p><b>时间起卦</b>：年支数 + 农历月 + 农历日 为上卦；再加时辰支数 为下卦；总数除 6 取动爻。年支按子一、丑二……亥十二计；晚子时（23 点后）按次日论。</p>
+          <p><b>报数起卦</b>：心中默念所问，随口报两数：前数取上卦，后数取下卦，两数之和除 6 取动爻；也可报三数，第三数单独定动爻。</p>
+          <p><b>字数起卦</b>：取一句心念之语，去标点按字数平分上下卦，再加起卦时辰数除 6 取动爻。</p>
+          <p><b>体用断卦</b>：动爻所在之卦为用，另一卦为体；本卦看现状，互卦看过程，变卦看结果，以体用五行生克为主，参以月令旺衰。</p>
+        </details>
+
+        <button id="btn-history" class="history-entry" type="button" hidden>
+          <span class="he-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path></svg>
+          </span>
+          <span class="he-label">历史卦例</span>
+          <span class="he-count" id="history-count"></span>
+          <span class="he-chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+          </span>
+        </button>
+        <p class="note">本程序仅供传统文化体验与娱乐参考，不构成任何决策依据。</p>
+      </section>
+
+      <section id="stage-result" class="stage">
+        <div class="result-head">
+          <span class="stamp">卦成</span>
+          <p class="r-question">所问：<span id="result-question"></span></p>
+          <p class="r-meta" id="result-meta"></p>
+        </div>
+
+        <div class="hex-row" id="hex-row">
+          <article class="hex-card" id="ben-card"></article>
+          <article class="hex-card" id="hu-card"></article>
+          <article class="hex-card" id="bian-card"></article>
+        </div>
+
+        <article class="reading duan-card">
+          <p class="sec-title">体用断卦 <span>体为自己 · 用为所问</span></p>
+          <div class="verdict-box" id="verdict-box"></div>
+          <div class="duan-rows" id="duan-rows"></div>
+          <div class="season-strip" id="season-strip"></div>
+        </article>
+
+        <article class="reading">
+          <div class="plain-block">
+            <p class="sec-title">白话解读 <span>逐段看懂这一卦</span></p>
+            <div class="plain" id="plain-list"></div>
+          </div>
+          <div class="classic-block">
+            <p class="sec-title">经典原文 <span>断卦依据</span></p>
+            <div class="quotes" id="quote-list"></div>
+            <p class="method-text">断卦法：动爻所在之卦为用，另一卦为体；体卦代表问卦人自己，用卦代表所问之事或对方。体用宜相生比和，忌用克体；动爻爻辞与变卦卦辞是重点参考。</p>
+          </div>
+        </article>
+
+        <article class="reading ai-card" id="ai-card">
+          <div class="ai-head">
+            <p class="sec-title">AI 深度解读 <span>可选 · 用你自己的大模型</span></p>
+            <button id="btn-ai-settings" class="ai-link" type="button">设置</button>
+          </div>
+          <p class="ai-hint" id="ai-hint"></p>
+          <div class="ai-actions">
+            <button id="btn-ai-run" class="btn btn-ghost" type="button">配置 AI</button>
+          </div>
+          <div class="ai-output" id="ai-output" hidden>
+            <div class="ai-text" id="ai-text"></div>
+            <p class="ai-error" id="ai-error" role="alert"></p>
+            <p class="ai-footnote" id="ai-footnote"></p>
+            <div class="ai-thread" id="ai-thread" hidden></div>
+            <form class="ai-follow" id="ai-follow-form" hidden>
+              <label class="ai-follow-label" for="ai-follow-input">还想追问？</label>
+              <div class="ai-follow-box">
+                <textarea id="ai-follow-input" rows="1" maxlength="120" placeholder="接着问，比如：那接下来具体该怎么做？" aria-label="继续追问"></textarea>
+                <button id="btn-ai-follow" class="btn btn-ghost btn-sm" type="submit">追问</button>
+              </div>
+              <p class="ai-follow-err" id="ai-follow-err" role="alert"></p>
+            </form>
+          </div>
+        </article>
+
+        <details class="record">
+          <summary>起卦推演 · 这一卦是怎么来的</summary>
+          <ol id="record-list"></ol>
+        </details>
+
+        <div class="result-actions">
+          <button id="btn-share" class="btn btn-ghost" type="button" hidden>分享卦例</button>
+          <button id="btn-copy" class="btn btn-ghost" type="button">复制卦例</button>
+          <button id="btn-again" class="btn btn-accent" type="button">再问一卦</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">梅花易数断法参《梅花易数》通行本，六十四卦经文取自传世本《周易》（公有领域），现代解读为本程序自撰 · 仅供娱乐与传统文化体验</footer>
+  </div>
+
+  <dialog id="settings-dialog" class="sheet" aria-labelledby="settings-title">
+    <div class="sheet-panel">
+      <header class="sheet-head">
+        <button id="settings-back" class="icon-btn" type="button" aria-label="返回" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"></path>
+          </svg>
+        </button>
+        <h3 id="settings-title">设置</h3>
+        <button id="settings-close" class="icon-btn" type="button" aria-label="关闭设置">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </header>
+
+      <div class="sheet-body" id="settings-main">
+        <section class="set-section">
+          <p class="set-label">外观</p>
+          <div class="set-card">
+            <div class="set-row set-col">
+              <p class="set-row-title">颜色主题</p>
+              <div class="segmented" role="radiogroup" aria-label="颜色主题">
+                <button type="button" class="seg-btn is-on" role="radio" aria-checked="true" data-theme-choice="light">浅色</button>
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-theme-choice="dark">深色</button>
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-theme-choice="system">跟随系统</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="set-section">
+          <p class="set-label">AI 解读</p>
+          <div class="set-card">
+            <button type="button" class="set-row set-row-btn" id="settings-ai-row">
+              <span class="set-row-left">
+                <span class="set-row-icon" aria-hidden="true">AI</span>
+                <span class="set-row-text">
+                  <span class="set-row-title">AI 大模型</span>
+                  <span class="set-row-desc" id="settings-ai-desc">未配置 · 使用默认解读</span>
+                </span>
+              </span>
+              <span class="set-row-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+              </span>
+            </button>
+          </div>
+          <p class="set-hint">填入你自己的 API Key，让大模型结合所问与卦象深度解读；不配置也能正常使用默认解读。</p>
+        </section>
+
+        <section class="set-section">
+          <p class="set-label">关于</p>
+          <div class="set-card">
+            <div class="set-row set-col">
+              <p class="set-row-title">梅花心易</p>
+              <p class="set-row-desc">梅花易数 · 时间、报数、字数起卦与体用断卦 · 支持离线使用。内容仅供传统文化体验与娱乐参考，不构成任何决策依据。</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <form class="sheet-body ai-form" id="ai-form" novalidate hidden>
+        <p class="ai-form-note">API Key 只保存在当前浏览器里；解读请求由浏览器直接发往所选服务商，不经过本站。</p>
+        <label class="ai-field">
+          <span>服务商</span>
+          <div class="select-wrap">
+            <select id="ai-provider">
+              <option value="deepseek">DeepSeek</option>
+              <option value="qwen">通义千问（阿里云百炼）</option>
+              <option value="kimi">Kimi（月之暗面）</option>
+              <option value="zhipu">智谱 GLM</option>
+              <option value="openai">OpenAI</option>
+              <option value="custom">自定义（OpenAI 兼容接口）</option>
+            </select>
+          </div>
+        </label>
+        <label class="ai-field">
+          <span>API Key</span>
+          <input id="ai-key" type="password" autocomplete="off" placeholder="sk-..." spellcheck="false">
+        </label>
+        <label class="ai-field">
+          <span>接口地址</span>
+          <input id="ai-base" type="url" autocomplete="off" placeholder="https://api.deepseek.com/v1" spellcheck="false">
+        </label>
+        <div class="ai-field">
+          <label class="ai-field-label" for="ai-model">模型</label>
+          <div class="ai-model-row">
+            <input id="ai-model" type="text" autocomplete="off" placeholder="deepseek-chat" spellcheck="false">
+            <button id="btn-ai-models" class="btn btn-ghost btn-sm ai-model-refresh" type="button" title="用当前 API Key 扫描可用模型" aria-label="刷新可用模型列表">
+              <svg class="ai-model-refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 15.5"></path><path d="M3 20v-4.5h4.5"></path><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8.5"></path><path d="M21 4v4.5h-4.5"></path></svg>
+              <span id="ai-scan-text">刷新模型</span>
+            </button>
+          </div>
+        </div>
+        <p class="ai-form-err" id="ai-form-err" role="alert"></p>
+        <div class="ai-form-actions">
+          <button type="button" id="ai-clear" class="btn btn-ghost btn-sm">清除配置</button>
+          <span class="ai-form-spacer"></span>
+          <button type="submit" id="ai-save" class="btn btn-accent btn-sm">保存</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="model-dialog" class="sheet" aria-labelledby="model-title">
+    <div class="sheet-panel">
+      <header class="sheet-head">
+        <h3 id="model-title">选择模型</h3>
+        <button id="model-close" class="icon-btn" type="button" aria-label="关闭模型列表">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </header>
+      <div class="sheet-body">
+        <p class="model-note" id="model-note"></p>
+        <div class="model-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+          <input id="model-search" type="text" autocomplete="off" placeholder="搜索模型名称" spellcheck="false" aria-label="搜索模型名称">
+        </div>
+        <ul class="model-list" id="model-list"></ul>
+        <div class="model-empty" id="model-empty" hidden>
+          <p>没有匹配的模型</p>
+          <p class="model-empty-sub">换个关键词试试，或关闭后直接手动输入模型名称。</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="history-dialog" class="sheet" aria-labelledby="history-title">
+    <div class="sheet-panel">
+      <header class="sheet-head">
+        <h3 id="history-title">历史卦例</h3>
+        <button id="history-close" class="icon-btn" type="button" aria-label="关闭历史卦例">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </header>
+      <div class="sheet-body">
+        <p class="history-note">卦例只保存在当前浏览器里，最多保留最近 30 卦；点任一卦例可回看完整解读。</p>
+        <ul class="history-list" id="history-list"></ul>
+        <div class="history-empty" id="history-empty" hidden>
+          <p>还没有历史卦例</p>
+          <p class="history-empty-sub">起卦完成后会自动保存在这里，方便随时回看。</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+/* hexagrams.js */
+/*
+ * 六十四卦数据：卦辞、爻辞、大象取自传世本《周易》（公有领域），经简繁整理。
+ * 现代解读为本应用自撰，仅作传统文化体验与娱乐参考。
+ */
+const YI_TRIGRAM_BITS = {"乾":"111","兑":"110","离":"101","震":"100","巽":"011","坎":"010","艮":"001","坤":"000"};
+
+const YI_HEX = [
+  {
+    n: 1, sn: "乾", u: "乾", l: "乾", name: "乾为天",
+    jud: "元亨，利贞。",
+    xiang: "天行健，君子以自强不息。",
+    read: "势头很足，主动权在你，适合主动推进。但别太逞强，事情做满容易出问题，见好就收。",
+    lx: ["初九：潜龙勿用。", "九二：见龙在田，利见大人。", "九三：君子终日乾乾，夕惕若，厉，无咎。", "九四：或跃在渊，无咎。", "九五：飞龙在天，利见大人。", "上九：亢龙有悔。"],
+    use: "用九：见群龙无首，吉。",
+  },
+  {
+    n: 2, sn: "坤", u: "坤", l: "坤", name: "坤为地",
+    jud: "元亨，利牝马之贞。君子有攸往，先迷后得主。利西南得朋，东北丧朋。安贞，吉。",
+    xiang: "地势坤，君子以厚德载物。",
+    read: "现在适合配合别人、打基础，不必抢风头。跟对人、踏实做事，慢慢积累，结果不会差。",
+    lx: ["初六：履霜，坚冰至。", "六二：直，方，大，不习无不利。", "六三：含章，可贞。或从王事，无成有终。", "六四：括囊，无咎，无誉。", "六五：黄裳，元吉。", "上六：龙战于野，其血玄黄。"],
+    use: "用六：利永贞。",
+  },
+  {
+    n: 3, sn: "屯", u: "坎", l: "震", name: "水雷屯",
+    jud: "元亨，利贞，勿用有攸往，利建侯。",
+    xiang: "云雷，屯。君子以经纶。",
+    read: "事情刚起步，麻烦多、条件差，这很正常。先稳住基本盘、找帮手，别急着一步到位。",
+    lx: ["初九：磐桓，利居贞，利建侯。", "六二：屯如邅如，乘马班如，匪寇，婚媾。女子贞不字，十年乃字。", "六三：即鹿无虞，惟入于林中，君子几不如舍，往吝。", "六四：乘马班如，求婚媾，无不利。", "九五：屯其膏，小贞吉，大贞凶。", "上六：乘马班如，泣血涟如。"],
+  },
+  {
+    n: 4, sn: "蒙", u: "艮", l: "坎", name: "山水蒙",
+    jud: "亨。匪我求童蒙，童蒙求我。初筮告，再三渎，渎则不告。利贞。",
+    xiang: "山下出泉，蒙。君子以果行育德。",
+    read: "情况还没看明白，先别急着做决定。多问多学、找懂行的人请教，认准了再走。",
+    lx: ["初六：发蒙，利用刑人，用说桎梏，以往吝。", "九二：包蒙吉。纳妇吉。子克家。", "六三：勿用取女，见金夫，不有躬，无攸利。", "六四：困蒙，吝。", "六五：童蒙，吉。", "上九：击蒙。不利为寇，利御寇。"],
+  },
+  {
+    n: 5, sn: "需", u: "坎", l: "乾", name: "水天需",
+    jud: "有孚，光亨，贞吉。利涉大川。",
+    xiang: "云上于天，需。君子以饮食宴乐。",
+    read: "时机还没到，越急越容易出错。先准备充分、耐心等一等，条件成熟再动，事情能成。",
+    lx: ["初九：需于郊，利用恒，无咎。", "九二：需于沙，小有言，终吉。", "九三：需于泥，致寇至。", "六四：需于血，出自穴。", "九五：需于酒食，贞吉。", "上六：入于穴，有不速之客三人来，敬之终吉。"],
+  },
+  {
+    n: 6, sn: "讼", u: "乾", l: "坎", name: "天水讼",
+    jud: "有孚，窒惕，中吉，终凶。利见大人，不利涉大川。",
+    xiang: "天与水违行，讼。君子以作事谋始。",
+    read: "容易起争执，能商量就别撕破脸。退一步或找中间人调解更划算，别为争口气硬碰到底。",
+    lx: ["初六：不永所事，小有言，终吉。", "九二：不克讼，归而逋，其邑人三百户，无眚。", "六三：食旧德，贞厉，终吉。或从王事，无成。", "九四：不克讼，复即命，渝，安贞，吉。", "九五：讼元吉。", "上九：或锡之鞶带，终朝三褫之。"],
+  },
+  {
+    n: 7, sn: "师", u: "坤", l: "坎", name: "地水师",
+    jud: "贞丈人吉，无咎。",
+    xiang: "地中有水，师。君子以容民畜众。",
+    read: "这事要靠团队和规矩，不能各自乱来。先明确谁负责、按章法办，有靠谱的人带头才有胜算。",
+    lx: ["初六：师出以律，否臧凶。", "九二：在师中，吉，无咎，王三锡命。", "六三：师或舆尸，凶。", "六四：师左次，无咎。", "六五：田有禽，利执言，无咎。长子帅师，弟子舆尸，贞凶。", "上六：大君有命，开国承家，小人勿用。"],
+  },
+  {
+    n: 8, sn: "比", u: "坎", l: "坤", name: "水地比",
+    jud: "吉。原筮元永贞，无咎。不宁方来，后夫凶。",
+    xiang: "地上有水，比。先王以建万国，亲诸侯。",
+    read: "适合合作、结盟，主动靠近靠谱的人。选对伙伴很重要，犹豫观望容易错过。",
+    lx: ["初六：有孚比之，无咎。有孚盈缶，终来有他，吉。", "六二：比之自内，贞吉。", "六三：比之匪人。", "六四：外比之，贞吉。", "九五：显比，王用三驱，失前禽，邑人不诫，吉。", "上六：比之无首，凶。"],
+  },
+  {
+    n: 9, sn: "小畜", u: "巽", l: "乾", name: "风天小畜",
+    jud: "亨。密云不雨，自我西郊。",
+    xiang: "风行天上，小畜。君子以懿文德。",
+    read: "目前实力还不够，只能小步推进，别想一口吃成胖子。先攒资源、补细节，等时机成熟。",
+    lx: ["初九：复自道，何其咎？吉。", "九二：牵复，吉。", "九三：舆说辐，夫妻反目。", "六四：有孚，血去惕出，无咎。", "九五：有孚挛如，富以其邻。", "上九：既雨既处，尚德载，妇贞厉。月几望，君子征凶。"],
+  },
+  {
+    n: 10, sn: "履", u: "乾", l: "兑", name: "天泽履",
+    jud: "履虎尾，不咥人，亨。",
+    xiang: "上天下泽，履。君子以辨上下、定民志。",
+    read: "处境有点险，但只要言行得体、小心谨慎，就能平安。别冒犯别人，守规矩就是护身符。",
+    lx: ["初九：素履往，无咎。", "九二：履道坦坦，幽人贞吉。", "六三：眇能视，跛能履，履虎尾，咥人，凶。武人为于大君。", "九四：履虎尾，愬愬，终吉。", "九五：夬履，贞厉。", "上九：视履考祥，其旋元吉。"],
+  },
+  {
+    n: 11, sn: "泰", u: "坤", l: "乾", name: "地天泰",
+    jud: "小往大来，吉亨。",
+    xiang: "天地交，泰，后以财成天地之道，辅相天地之宜，以左右民。",
+    read: "形势顺，人和事都通，适合推进合作、抓住机会。顺的时候别飘，越顺越要防骄傲。",
+    lx: ["初九：拔茅茹，以其汇，征吉。", "九二：包荒，用冯河，不遐遗，朋亡，得尚于中行。", "九三：无平不陂，无往不复，艰贞无咎。勿恤其孚，于食有福。", "六四：翩翩不富，以其邻，不戒以孚。", "六五：帝乙归妹，以祉元吉。", "上六：城复于隍，勿用师。自邑告命，贞吝。"],
+  },
+  {
+    n: 12, sn: "否", u: "乾", l: "坤", name: "天地否",
+    jud: "否之匪人，不利君子贞，大往小来。",
+    xiang: "天地不交，否。君子以俭德辟难，不可荣以禄。",
+    read: "现在不太顺，硬推没用。先收着点、守住底线，等环境转好；这段时间适合低调。",
+    lx: ["初六：拔茅茹，以其汇，贞吉亨。", "六二：包承，小人吉，大人否亨。", "六三：包羞。", "九四：有命无咎，畴离祉。", "九五：休否，大人吉。其亡其亡，系于苞桑。", "上九：倾否，先否后喜。"],
+  },
+  {
+    n: 13, sn: "同人", u: "乾", l: "离", name: "天火同人",
+    jud: "同人于野，亨，利涉大川，利君子贞。",
+    xiang: "天与火，同人。君子以类族辨物。",
+    read: "适合开诚布公、找人合作，把目标讲清楚。出以公心大家才愿意跟，别搞小圈子。",
+    lx: ["初九：同人于门，无咎。", "六二：同人于宗，吝。", "九三：伏戎于莽，升其高陵，三岁不兴。", "九四：乘其墉，弗克攻，吉。", "九五：同人，先号啕而后笑，大师克相遇。", "上九：同人于郊，无悔。"],
+  },
+  {
+    n: 14, sn: "大有", u: "离", l: "乾", name: "火天大有",
+    jud: "元亨。",
+    xiang: "火在天上，大有。君子以遏恶扬善，顺天休命。",
+    read: "运势好、资源多，可以大方做事。但有了成绩别显摆，多分享、多帮人才能长久。",
+    lx: ["初九：无交害，匪咎，艰则无咎。", "九二：大车以载，有攸往，无咎。", "九三：公用亨于天子，小人弗克。", "九四：匪其彭，无咎。", "六五：厥孚交如，威如，吉。", "上九：自天佑之，吉无不利。"],
+  },
+  {
+    n: 15, sn: "谦", u: "坤", l: "艮", name: "地山谦",
+    jud: "亨，君子有终。",
+    xiang: "地中有山，谦。君子以裒多益寡，称物平施。",
+    read: "越低调越有好处。有功劳别往自己身上揽，愿意把好处分给大家，反而处处有人帮。",
+    lx: ["初六：谦谦君子，用涉大川，吉。", "六二：鸣谦，贞吉。", "九三：劳谦君子，有终吉。", "六四：无不利，㧑谦。", "六五：不富，以其邻，利用侵伐，无不利。", "上六：鸣谦，利用行师，征邑国。"],
+  },
+  {
+    n: 16, sn: "豫", u: "震", l: "坤", name: "雷地豫",
+    jud: "利建侯行师。",
+    xiang: "雷出地奋，豫。先王以作乐崇德，殷荐之上帝，以配祖考。",
+    read: "势头不错，适合顺势推动，先把准备做足。开心归开心，别松劲贪玩。",
+    lx: ["初六：鸣豫，凶。", "六二：介于石，不终日，贞吉。", "六三：盱豫，悔。迟有悔。", "九四：由豫，大有得。勿疑朋盍簪。", "六五：贞疾，恒不死。", "上六：冥豫，成有渝，无咎。"],
+  },
+  {
+    n: 17, sn: "随", u: "兑", l: "震", name: "泽雷随",
+    jud: "元亨，利贞，无咎。",
+    xiang: "泽中有雷，随。君子以向晦入宴息。",
+    read: "跟着形势走，别太固执。选对方向、跟对人，同时自己也要有原则。",
+    lx: ["初九：官有渝，贞吉。出门交有功。", "六二：系小子，失丈夫。", "六三：系丈夫，失小子。随有求得，利居贞。", "九四：随有获，贞凶。有孚在道，以明，何咎？", "九五：孚于嘉，吉。", "上六：拘系之，乃从维之。王用亨于西山。"],
+  },
+  {
+    n: 18, sn: "蛊", u: "艮", l: "巽", name: "山风蛊",
+    jud: "元亨，利涉大川。先甲三日，后甲三日。",
+    xiang: "山下有风，蛊。君子以振民育德。",
+    read: "老问题拖到现在，该动手整理了。先想清楚再改，别怕麻烦，坚持下去才能除根。",
+    lx: ["初六：干父之蛊，有子，考无咎，厉，终吉。", "九二：干母之蛊，不可贞。", "九三：干父之蛊，小有悔，无大咎。", "六四：裕父之蛊，往见吝。", "六五：干父之蛊，用誉。", "上九：不事王侯，高尚其事。"],
+  },
+  {
+    n: 19, sn: "临", u: "坤", l: "兑", name: "地泽临",
+    jud: "元亨，利贞。至于八月有凶。",
+    xiang: "泽上有地，临。君子以教思无穷、容保民无疆。",
+    read: "势头在上升，可以积极做事。但待人要宽厚，别一上来就摆架子；顺时多想想后面。",
+    lx: ["初九：咸临，贞吉。", "九二：咸临，吉无不利。", "六三：甘临，无攸利。既忧之，无咎。", "六四：至临，无咎。", "六五：知临，大君之宜，吉。", "上六：敦临，吉，无咎。"],
+  },
+  {
+    n: 20, sn: "观", u: "巽", l: "坤", name: "风地观",
+    jud: "盥而不荐，有孚颙若。",
+    xiang: "风行地上，观。先王以省方，观民设教。",
+    read: "先别急着动，多看多了解。认真观察形势和人心，你会看到别人没注意的东西。",
+    lx: ["初六：童观，小人无咎，君子吝。", "六二：窥观，利女贞。", "六三：观我生，进退。", "六四：观国之光，利用宾于王。", "九五：观我生，君子无咎。", "上九：观其生，君子无咎。"],
+  },
+  {
+    n: 21, sn: "噬嗑", u: "离", l: "震", name: "火雷噬嗑",
+    jud: "亨。利用狱。",
+    xiang: "雷电噬嗑。先王以明罚敕法。",
+    read: "事情中间卡着障碍，得果断处理掉。对事不对人、按规矩来，处理干净就顺了。",
+    lx: ["初九：屦校灭趾，无咎。", "六二：噬肤灭鼻，无咎。", "六三：噬腊肉，遇毒。小吝，无咎。", "九四：噬干胏，得金矢，利艰贞，吉。", "六五：噬干肉，得黄金，贞厉，无咎。", "上九：何校灭耳，凶。"],
+  },
+  {
+    n: 22, sn: "贲", u: "艮", l: "离", name: "山火贲",
+    jud: "亨。小利有攸往。",
+    xiang: "山下有火，贲。君子以明庶政，无敢折狱。",
+    read: "适合把门面做漂亮、细节做好，小事能成。但表面功夫代替不了实力，大事还得靠底子。",
+    lx: ["初九：贲其趾，舍车而徒。", "六二：贲其须。", "九三：贲如濡如，永贞吉。", "六四：贲如皤如，白马翰如，匪寇婚媾。", "六五：贲于丘园，束帛戋戋，吝，终吉。", "上九：白贲，无咎。"],
+  },
+  {
+    n: 23, sn: "剥", u: "艮", l: "坤", name: "山地剥",
+    jud: "不利有攸往。",
+    xiang: "山附地上，剥。上以厚下安宅。",
+    read: "运势在往下走，不适合进攻。先保住自己、稳住基本盘，等低点过去。",
+    lx: ["初六：剥床以足，蔑贞凶。", "六二：剥床以辨，蔑贞凶。", "六三：剥之，无咎。", "六四：剥床以肤，凶。", "六五：贯鱼，以宫人宠，无不利。", "上九：硕果不食，君子得舆，小人剥庐。"],
+  },
+  {
+    n: 24, sn: "复", u: "坤", l: "震", name: "地雷复",
+    jud: "亨。出入无疾，朋来无咎。反复其道，七日来复，利有攸往。",
+    xiang: "雷在地中，复。先王以至日闭关，商旅不行，后不省方。",
+    read: "低谷里开始有转机，失去的东西有机会回来。先休整、养好状态，慢慢来会越来越好。",
+    lx: ["初九：不复远，无祇悔，元吉。", "六二：休复，吉。", "六三：频复，厉，无咎。", "六四：中行独复。", "六五：敦复，无悔。", "上六：迷复，凶，有灾眚。用行师，终有大败，以其国君凶。至于十年不克征。"],
+  },
+  {
+    n: 25, sn: "无妄", u: "乾", l: "震", name: "天雷无妄",
+    jud: "元亨，利贞。其匪正有眚，不利有攸往。",
+    xiang: "天下雷行，物与无妄。先王以茂对时，育万物。",
+    read: "老老实实做事就好，别动歪心思、别指望意外之财。按本分来，反而不会出坏事。",
+    lx: ["初九：无妄往，吉。", "六二：不耕获，不菑畬，则利有攸往。", "六三：无妄之灾，或系之牛，行人之得，邑人之灾。", "九四：可贞，无咎。", "九五：无妄之疾，勿药有喜。", "上九：无妄行，有眚，无攸利。"],
+  },
+  {
+    n: 26, sn: "大畜", u: "艮", l: "乾", name: "山天大畜",
+    jud: "利贞。不家食吉，利涉大川。",
+    xiang: "天在山中，大畜。君子以多识前言往行，以畜其德。",
+    read: "适合积累——攒知识、攒资源、攒人脉。先充实自己，等时机一到就能做大事。",
+    lx: ["初九：有厉，利已。", "九二：舆说辐。", "九三：良马逐，利艰贞。曰闲舆卫，利有攸往。", "六四：童牛之牿，元吉。", "六五：豮豕之牙，吉。", "上九：何天之衢，亨。"],
+  },
+  {
+    n: 27, sn: "颐", u: "艮", l: "震", name: "山雷颐",
+    jud: "贞吉。观颐，自求口实。",
+    xiang: "山下有雷，颐。君子以慎言语，节饮食。",
+    read: "重点在“养”：养身体、养口碑、养人。管住嘴、吃好睡好，靠自己比靠别人稳。",
+    lx: ["初九：舍尔灵龟，观我朵颐，凶。", "六二：颠颐，拂经，于丘颐，征凶。", "六三：拂颐，贞凶，十年勿用，无攸利。", "六四：颠颐吉，虎视眈眈，其欲逐逐，无咎。", "六五：拂经，居贞吉，不可涉大川。", "上九：由颐，厉，吉，利涉大川。"],
+  },
+  {
+    n: 28, sn: "大过", u: "兑", l: "巽", name: "泽风大过",
+    jud: "栋桡，利有攸往，亨。",
+    xiang: "泽灭木，大过。君子以独立不惧，遁世无闷。",
+    read: "压力很大、局面非常，得用不常规的办法。胆子要大、心要细，别一个人硬扛。",
+    lx: ["初六：藉用白茅，无咎。", "九二：枯杨生稊，老夫得其女妻，无不利。", "九三：栋桡，凶。", "九四：栋隆，吉。有它吝。", "九五：枯杨生华，老妇得其士夫，无咎无誉。", "上六：过涉灭顶，凶，无咎。"],
+  },
+  {
+    n: 29, sn: "坎", u: "坎", l: "坎", name: "坎为水",
+    jud: "习坎，有孚，维心亨，行有尚。",
+    xiang: "水洊至，习坎。君子以常德行，习教事。",
+    read: "困难一重接一重，慌没用。靠诚信和坚持一点点过，习惯了这个难度，路就出来了。",
+    lx: ["初六：习坎，入于坎窞，凶。", "九二：坎有险，求小得。", "六三：来之坎坎，险且枕，入于坎窞，勿用。", "六四：樽酒簋贰，用缶，纳约自牖，终无咎。", "九五：坎不盈，祇既平，无咎。", "上六：系用徽纆，置于丛棘，三岁不得，凶。"],
+  },
+  {
+    n: 30, sn: "离", u: "离", l: "离", name: "离为火",
+    jud: "利贞，亨。畜牝牛吉。",
+    xiang: "明两作，离。大人以继明照于四方。",
+    read: "适合依附正道、把事做在明处。待人柔和、守住原则，光才能照得久，别太张扬。",
+    lx: ["初九：履错然，敬之无咎。", "六二：黄离，元吉。", "九三：日昃之离，不鼓缶而歌，则大耋之嗟，凶。", "九四：突如其来如，焚如，死如，弃如。", "六五：出涕沱若，戚嗟若，吉。", "上九：王用出征，有嘉折首，获其匪丑，无咎。"],
+  },
+  {
+    n: 31, sn: "咸", u: "兑", l: "艮", name: "泽山咸",
+    jud: "亨，利贞。取女吉。",
+    xiang: "山上有泽，咸。君子以虚受人。",
+    read: "讲的是互相感应，适合沟通、拉近关系，感情和合作都顺利。真心换真心，别玩套路。",
+    lx: ["初六：咸其拇。", "六二：咸其腓，凶，居吉。", "九三：咸其股，执其随，往吝。", "九四：贞吉悔亡，憧憧往来，朋从尔思。", "九五：咸其脢，无悔。", "上六：咸其辅、颊、舌。"],
+  },
+  {
+    n: 32, sn: "恒", u: "震", l: "巽", name: "雷风恒",
+    jud: "亨，无咎，利贞，利有攸往。",
+    xiang: "雷风，恒。君子以立不易方。",
+    read: "关键在坚持，别三天打鱼两天晒网。方向定了就稳住，别老换主意。",
+    lx: ["初六：浚恒，贞凶，无攸利。", "九二：悔亡。", "九三：不恒其德，或承之羞，贞吝。", "九四：田无禽。", "六五：恒其德，贞妇人吉，夫子凶。", "上六：振恒，凶。"],
+  },
+  {
+    n: 33, sn: "遁", u: "乾", l: "艮", name: "天山遁",
+    jud: "亨，小利贞。",
+    xiang: "天下有山，遁。君子以远小人，不恶而严。",
+    read: "现在不适合硬进，退一步保住实力。跟不对的人保持距离，但别撕破脸，退得体面。",
+    lx: ["初六：遁尾，厉，勿用有攸往。", "六二：执之用黄牛之革，莫之胜说。", "九三：系遁，有疾厉，畜臣妾吉。", "九四：好遁，君子吉，小人否。", "九五：嘉遁，贞吉。", "上九：肥遁，无不利。"],
+  },
+  {
+    n: 34, sn: "大壮", u: "震", l: "乾", name: "雷天大壮",
+    jud: "利贞。",
+    xiang: "雷在天上，大壮。君子以非礼弗履。",
+    read: "力气正足，但别乱用。用在正事上、守规矩就没事；仗着强横硬来，必然后悔。",
+    lx: ["初九：壮于趾，征凶，有孚。", "九二：贞吉。", "九三：小人用壮，君子用罔，贞厉。羝羊触藩，羸其角。", "九四：贞吉悔亡，藩决不羸，壮于大舆之輹。", "六五：丧羊于易，无悔。", "上六：羝羊触藩，不能退，不能遂，无攸利，艰则吉。"],
+  },
+  {
+    n: 35, sn: "晋", u: "离", l: "坤", name: "火地晋",
+    jud: "康侯用锡马蕃庶，昼日三接。",
+    xiang: "明出地上，晋。君子以自昭明德。",
+    read: "运势在往上走，适合稳步争取。把能力亮出来，有人提携会更顺。",
+    lx: ["初六：晋如，摧如，贞吉。罔孚，裕，无咎。", "六二：晋如，愁如，贞吉。受兹介福于其王母。", "六三：众允，悔亡。", "九四：晋如鼫鼠，贞厉。", "六五：悔亡，失得勿恤，往吉，无不利。", "上九：晋其角，维用伐邑，厉，吉，无咎，贞吝。"],
+  },
+  {
+    n: 36, sn: "明夷", u: "坤", l: "离", name: "地火明夷",
+    jud: "利艰贞。",
+    xiang: "明入地中，明夷。君子以莅众，用晦而明。",
+    read: "环境不亮堂，才华先收着。外表柔软、心里清醒，熬过这段再说，别硬碰。",
+    lx: ["初九：明夷于飞，垂其翼。君子于行，三日不食。有攸往，主人有言。", "六二：明夷，夷于左股，用拯马壮，吉。", "九三：明夷于南狩，得其大首，不可疾贞。", "六四：入于左腹，获明夷之心，于出门庭。", "六五：箕子之明夷，利贞。", "上六：不明晦，初登于天，后入于地。"],
+  },
+  {
+    n: 37, sn: "家人", u: "巽", l: "离", name: "风火家人",
+    jud: "利女贞。",
+    xiang: "风自火出，家人。君子以言有物，而行有恒。",
+    read: "事情多跟内部、家庭有关。先把内部规矩理顺、各归其位，说话算数、做事有恒，家和事就顺。",
+    lx: ["初九：闲有家，悔亡。", "六二：无攸遂，在中馈，贞吉。", "九三：家人嗃嗃，悔厉吉。妇子嘻嘻，终吝。", "六四：富家，大吉。", "九五：王假有家，勿恤吉。", "上九：有孚威如，终吉。"],
+  },
+  {
+    n: 38, sn: "睽", u: "离", l: "兑", name: "火泽睽",
+    jud: "小事吉。",
+    xiang: "上火下泽，睽。君子以同而异。",
+    read: "双方想法差得远，大事难一起做。先找共同点，从小事合作开始，反而容易成。",
+    lx: ["初九：悔亡，丧马勿逐，自复。见恶人无咎。", "九二：遇主于巷，无咎。", "六三：见舆曳，其牛掣，其人天且劓，无初有终。", "九四：睽孤，遇元夫，交孚，厉，无咎。", "六五：悔亡，厥宗噬肤，往何咎。", "上九：睽孤，见豕负涂，载鬼一车，先张之弧，后说之弧，匪寇婚媾，往遇雨则吉。"],
+  },
+  {
+    n: 39, sn: "蹇", u: "坎", l: "艮", name: "水山蹇",
+    jud: "利西南，不利东北。利见大人。贞吉。",
+    xiang: "山上有水，蹇。君子以反身修德。",
+    read: "前路堵着，先停下来别硬闯。回头补自己的短板、找人帮忙，换条好走的路。",
+    lx: ["初六：往蹇，来誉。", "六二：王臣蹇蹇，匪躬之故。", "九三：往蹇来反。", "六四：往蹇来连。", "九五：大蹇朋来。", "上六：往蹇来硕，吉。利见大人。"],
+  },
+  {
+    n: 40, sn: "解", u: "震", l: "坎", name: "雷水解",
+    jud: "利西南。无所往，其来复吉。有攸往，夙吉。",
+    xiang: "雷雨作，解。君子以赦过宥罪。",
+    read: "困局开始松动，机会来了要抓。该动就快点动，别拖；没什么事就恢复正常节奏。",
+    lx: ["初六：无咎。", "九二：田获三狐，得黄矢，贞吉。", "六三：负且乘，致寇至，贞吝。", "九四：解而拇，朋至斯孚。", "六五：君子维有解，吉。有孚于小人。", "上六：公用射隼于高墉之上，获之，无不利。"],
+  },
+  {
+    n: 41, sn: "损", u: "艮", l: "兑", name: "山泽损",
+    jud: "有孚，元吉，无咎，可贞，利有攸往。曷之用二簋，可用享。",
+    xiang: "山下有泽，损。君子以惩忿窒欲。",
+    read: "有舍才有得，该减的减掉。省着点、简化些，拿出诚意，最后反而收获更多。",
+    lx: ["初九：已事遄往，无咎，酌损之。", "九二：利贞，征凶，弗损益之。", "六三：三人行，则损一人。一人行，则得其友。", "六四：损其疾，使遄有喜，无咎。", "六五：或益之，十朋之龟弗克违，元吉。", "上九：弗损，益之，无咎，贞吉，利有攸往。得臣无家。"],
+  },
+  {
+    n: 42, sn: "益", u: "巽", l: "震", name: "风雷益",
+    jud: "利有攸往，利涉大川。",
+    xiang: "风雷，益。君子以见善则迁，有过则改。",
+    read: "势头在增加，适合乘势去做，值得投入。看到好的就学，有错就改，帮别人也是帮自己。",
+    lx: ["初九：利用为大作，元吉，无咎。", "六二：或益之，十朋之龟弗克违，永贞吉。王用享于帝，吉。", "六三：益之用凶事，无咎。有孚中行，告公用圭。", "六四：中行，告公从，利用为依迁国。", "九五：有孚惠心，勿问元吉。有孚惠我德。", "上九：莫益之，或击之，立心勿恒，凶。"],
+  },
+  {
+    n: 43, sn: "夬", u: "兑", l: "乾", name: "泽天夬",
+    jud: "扬于王庭，孚号，有厉，告自邑，不利即戎，利有攸往。",
+    xiang: "泽上于天，夬。君子以施禄及下，居德则忌。",
+    read: "该断的事就断，把话挑明、按正道来。但别斗狠，给人留余地，别走极端。",
+    lx: ["初九：壮于前趾，往不胜为咎。", "九二：惕号，莫夜有戎，勿恤。", "九三：壮于頄，有凶。君子夬夬独行，遇雨若濡，有愠，无咎。", "九四：臀无肤，其行次且。牵羊悔亡，闻言不信。", "九五：苋陆夬夬中行，无咎。", "上六：无号，终有凶。"],
+  },
+  {
+    n: 44, sn: "姤", u: "乾", l: "巽", name: "天风姤",
+    jud: "女壮，勿用取女。",
+    xiang: "天下有风，姤。后以施命诰四方。",
+    read: "会碰到意外的机会，也可能是不该碰的人。看清楚再决定，别一时上头就托付。",
+    lx: ["初六：系于金柅，贞吉，有攸往，见凶，羸豕孚蹢躅。", "九二：包有鱼，无咎，不利宾。", "九三：臀无肤，其行次且，厉，无大咎。", "九四：包无鱼，起凶。", "九五：以杞包瓜，含章，有陨自天。", "上九：姤其角，吝，无咎。"],
+  },
+  {
+    n: 45, sn: "萃", u: "兑", l: "坤", name: "泽地萃",
+    jud: "亨。王假有庙，利见大人，亨，利贞。用大牲吉，利有攸往。",
+    xiang: "泽上于地，萃。君子以除戎器，戒不虞。",
+    read: "人和资源正在聚拢，适合整合起来一起干。但队伍要有主心骨，也要防突发状况。",
+    lx: ["初六：有孚不终，乃乱乃萃，若号，一握为笑，勿恤，往无咎。", "六二：引吉，无咎，孚乃利用禴。", "六三：萃如，嗟如，无攸利，往无咎，小吝。", "九四：大吉，无咎。", "九五：萃有位，无咎。匪孚，元永贞，悔亡。", "上六：赍咨涕洟，无咎。"],
+  },
+  {
+    n: 46, sn: "升", u: "坤", l: "巽", name: "地风升",
+    jud: "元亨，用见大人，勿恤。南征吉。",
+    xiang: "地中生木，升。君子以顺德，积小以高大。",
+    read: "一步步往上走的象，稳扎稳打就行。有人引荐会更顺，别急于求成。",
+    lx: ["初六：允升，大吉。", "九二：孚乃利用禴，无咎。", "九三：升虚邑。", "六四：王用亨于岐山，吉无咎。", "六五：贞吉，升阶。", "上六：冥升，利于不息之贞。"],
+  },
+  {
+    n: 47, sn: "困", u: "兑", l: "坎", name: "泽水困",
+    jud: "亨，贞大人吉，无咎。有言不信。",
+    xiang: "泽无水，困。君子以致命遂志。",
+    read: "现在受困，说什么别人也未必信。守住自己、把心定下来，困到头了自然会转。",
+    lx: ["初六：臀困于株木，入于幽谷，三岁不觌。", "九二：困于酒食，朱绂方来，利用亨祀，征凶，无咎。", "六三：困于石，据于蒺藜，入于其宫，不见其妻，凶。", "九四：来徐徐，困于金车，吝，有终。", "九五：劓刖，困于赤绂，乃徐有说，利用祭祀。", "上六：困于葛藟，于臲卼，曰动悔，有悔，征吉。"],
+  },
+  {
+    n: 48, sn: "井", u: "坎", l: "巽", name: "水风井",
+    jud: "改邑不改井，无丧无得。往来井井，汔至亦未繘井，羸其瓶，凶。",
+    xiang: "木上有水，井。君子以劳民劝相。",
+    read: "重在养好自己的本事，也帮到别人。像井一样稳定、不折腾，慢慢就会被人需要。",
+    lx: ["初六：井泥不食，旧井无禽。", "九二：井谷射鲋，瓮敝漏。", "九三：井渫不食，为我心恻，可用汲，王明，并受其福。", "六四：井甃，无咎。", "九五：井冽，寒泉食。", "上六：井收勿幕，有孚元吉。"],
+  },
+  {
+    n: 49, sn: "革", u: "兑", l: "离", name: "泽火革",
+    jud: "己日乃孚，元亨利贞，悔亡。",
+    xiang: "泽中有火，革。君子以治历明时。",
+    read: "旧的该改了，但要看时机。先取得大家的信任，再动手改，改对了就不后悔。",
+    lx: ["初九：巩用黄牛之革。", "六二：己日乃革之，征吉，无咎。", "九三：征凶，贞厉，革言三就，有孚。", "九四：悔亡，有孚改命，吉。", "九五：大人虎变，未占有孚。", "上六：君子豹变，小人革面，征凶，居贞吉。"],
+  },
+  {
+    n: 50, sn: "鼎", u: "离", l: "巽", name: "火风鼎",
+    jud: "元吉，亨。",
+    xiang: "木上有火，鼎。君子以正位凝命。",
+    read: "适合成事、立业的卦。把位置摆正、用对人，稳稳当当，才能做出好结果。",
+    lx: ["初六：鼎颠趾，利出否，得妾以其子，无咎。", "九二：鼎有实，我仇有疾，不我能即，吉。", "九三：鼎耳革，其行塞，雉膏不食，方雨亏悔，终吉。", "九四：鼎折足，覆公餗，其形渥，凶。", "六五：鼎黄耳金铉，利贞。", "上九：鼎玉铉，大吉，无不利。"],
+  },
+  {
+    n: 51, sn: "震", u: "震", l: "震", name: "震为雷",
+    jud: "亨。震来虩虩，笑言哑哑。震惊百里，不丧匕鬯。",
+    xiang: "洊雷，震。君子以恐惧修省。",
+    read: "会有突发状况吓你一跳。先稳住别乱，事后反省调整，惊吓过后反而没事。",
+    lx: ["初九：震来虩虩，后笑言哑哑，吉。", "六二：震来厉，亿丧贝，跻于九陵，勿逐，七日得。", "六三：震苏苏，震行无眚。", "九四：震遂泥。", "六五：震往来厉，亿无丧，有事。", "上六：震索索，视矍矍，征凶。震不于其躬，于其邻，无咎。婚媾有言。"],
+  },
+  {
+    n: 52, sn: "艮", u: "艮", l: "艮", name: "艮为山",
+    jud: "艮其背，不获其身，行其庭，不见其人，无咎。",
+    xiang: "兼山，艮。君子以思不出其位。",
+    read: "该停就停，守住自己的位置。别想太多不该想的，安静下来反而看得清。",
+    lx: ["初六：艮其趾，无咎，利永贞。", "六二：艮其腓，不拯其随，其心不快。", "九三：艮其限，列其夤，厉薰心。", "六四：艮其身，无咎。", "六五：艮其辅，言有序，悔亡。", "上九：敦艮，吉。"],
+  },
+  {
+    n: 53, sn: "渐", u: "巽", l: "艮", name: "风山渐",
+    jud: "女归吉，利贞。",
+    xiang: "山上有木，渐。君子以居贤德善俗。",
+    read: "事情要一步一步来，急不得。像水到渠成那样推进，守规矩就顺。",
+    lx: ["初六：鸿渐于干，小子厉。有言，无咎。", "六二：鸿渐于磐，饮食衎衎，吉。", "九三：鸿渐于陆，夫征不复，妇孕不育，凶。利御寇。", "六四：鸿渐于木，或得其桷，无咎。", "九五：鸿渐于陵，妇三岁不孕，终莫之胜，吉。", "上九：鸿渐于逵，其羽可用为仪，吉。"],
+  },
+  {
+    n: 54, sn: "归妹", u: "震", l: "兑", name: "雷泽归妹",
+    jud: "征凶，无攸利。",
+    xiang: "泽上有雷，归妹。君子以永终知敝。",
+    read: "名分和顺序还没理顺，别急着推进。勉强凑合的事，缓一缓更好。",
+    lx: ["初九：归妹以娣，跛能履，征吉。", "九二：眇能视，利幽人之贞。", "六三：归妹以须，反归以娣。", "九四：归妹愆期，迟归有时。", "六五：帝乙归妹，其君之袂，不如其娣之袂良，月几望，吉。", "上六：女承筐无实，士刲羊无血，无攸利。"],
+  },
+  {
+    n: 55, sn: "丰", u: "震", l: "离", name: "雷火丰",
+    jud: "亨，王假之，勿忧，宜日中。",
+    xiang: "雷电皆至，丰。君子以折狱致刑。",
+    read: "正处在最好的时候，适合果断办事。但要想到盛极会转，提前想好怎么守。",
+    lx: ["初九：遇其配主，虽旬无咎，往有尚。", "六二：丰其蔀，日中见斗，往得疑疾，有孚发若，吉。", "九三：丰其沛，日中见沬，折其右肱，无咎。", "九四：丰其蔀，日中见斗，遇其夷主，吉。", "六五：来章，有庆誉，吉。", "上六：丰其屋，蔀其家，窥其户，阒其无人，三岁不觌，凶。"],
+  },
+  {
+    n: 56, sn: "旅", u: "离", l: "艮", name: "火山旅",
+    jud: "小亨，旅贞吉。",
+    xiang: "山上有火，旅。君子以明慎用刑而不留狱。",
+    read: "人在外、在别人的地盘，低调点。礼貌谨慎、守好自己，小有收获就不错。",
+    lx: ["初六：旅琐琐，斯其所取灾。", "六二：旅即次，怀其资，得童仆贞。", "九三：旅焚其次，丧其童仆，贞厉。", "九四：旅于处，得其资斧，我心不快。", "六五：射雉一矢亡，终以誉命。", "上九：鸟焚其巢，旅人先笑后号啕。丧牛于易，凶。"],
+  },
+  {
+    n: 57, sn: "巽", u: "巽", l: "巽", name: "巽为风",
+    jud: "小亨，利有攸往，利见大人。",
+    xiang: "随风，巽。君子以申命行事。",
+    read: "用柔和的方式慢慢渗透，别硬来。话多讲几遍、事慢慢推，急不得。",
+    lx: ["初六：进退，利武人之贞。", "九二：巽在床下，用史巫纷若，吉无咎。", "九三：频巽，吝。", "六四：悔亡，田获三品。", "九五：贞吉悔亡，无不利。无初有终，先庚三日，后庚三日，吉。", "上九：巽在床下，丧其资斧，贞凶。"],
+  },
+  {
+    n: 58, sn: "兑", u: "兑", l: "兑", name: "兑为泽",
+    jud: "亨，利贞。",
+    xiang: "丽泽，兑。君子以朋友讲习。",
+    read: "适合沟通、商量、交朋友，气氛好。真心实意地聊，别光说漂亮话。",
+    lx: ["初九：和兑，吉。", "九二：孚兑，吉，悔亡。", "六三：来兑，凶。", "九四：商兑，未宁，介疾有喜。", "九五：孚于剥，有厉。", "上六：引兑。"],
+  },
+  {
+    n: 59, sn: "涣", u: "巽", l: "坎", name: "风水涣",
+    jud: "亨。王假有庙，利涉大川，利贞。",
+    xiang: "风行水上，涣。先王以享于帝立庙。",
+    read: "人心散了，需要用共同的目标重新拢起来。先聚人心，再办大事。",
+    lx: ["初六：用拯马壮，吉。", "九二：涣奔其机，悔亡。", "六三：涣其躬，无悔。", "六四：涣其群，元吉。涣有丘，匪夷所思。", "九五：涣汗其大号，涣王居，无咎。", "上九：涣其血，去逖出，无咎。"],
+  },
+  {
+    n: 60, sn: "节", u: "坎", l: "兑", name: "水泽节",
+    jud: "亨。苦节，不可贞。",
+    xiang: "泽上有水，节。君子以制数度、议德行。",
+    read: "做事要有分寸、有规矩，量力而行。但别把自己逼太紧，节制也要适度。",
+    lx: ["初九：不出户庭，无咎。", "九二：不出门庭，凶。", "六三：不节若，则嗟若，无咎。", "六四：安节，亨。", "九五：甘节，吉。往有尚。", "上六：苦节，贞凶，悔亡。"],
+  },
+  {
+    n: 61, sn: "中孚", u: "巽", l: "兑", name: "风泽中孚",
+    jud: "豚鱼吉，利涉大川，利贞。",
+    xiang: "泽上有风，中孚。君子以议狱缓死。",
+    read: "关键在真诚。真心实意，连最难打动的人也能打动；诚心做事，难事也过得去。",
+    lx: ["初九：虞吉，有他不燕。", "九二：鸣鹤在阴，其子和之，我有好爵，吾与尔靡之。", "六三：得敌，或鼓或罢，或泣或歌。", "六四：月几望，马匹亡，无咎。", "九五：有孚挛如，无咎。", "上九：翰音登于天，贞凶。"],
+  },
+  {
+    n: 62, sn: "小过", u: "震", l: "艮", name: "雷山小过",
+    jud: "亨，利贞，可小事，不可大事。飞鸟遗之音，不宜上宜下，大吉。",
+    xiang: "山上有雷，小过。君子以行过乎恭，丧过乎哀，用过乎俭。",
+    read: "小事可以做，大事先别碰。姿态放低、小心谨慎，像鸟低飞一样求稳。",
+    lx: ["初六：飞鸟以凶。", "六二：过其祖，遇其妣，不及其君，遇其臣，无咎。", "九三：弗过防之，从或戕之，凶。", "九四：无咎，弗过遇之。往厉必戒，勿用永贞。", "六五：密云不雨，自我西郊，公弋，取彼在穴。", "上六：弗遇过之，飞鸟离之，凶，是谓灾眚。"],
+  },
+  {
+    n: 63, sn: "既济", u: "坎", l: "离", name: "水火既济",
+    jud: "亨，小利贞，初吉终乱。",
+    xiang: "水在火上，既济。君子以思患而预防之。",
+    read: "事情看起来成了，其实最该小心。想想可能出的问题、提前防着，别在最后翻车。",
+    lx: ["初九：曳其轮，濡其尾，无咎。", "六二：妇丧其茀，勿逐，七日得。", "九三：高宗伐鬼方，三年克之，小人勿用。", "六四：繻有衣袽，终日戒。", "九五：东邻杀牛，不如西邻之禴祭，实受其福。", "上六：濡其首，厉。"],
+  },
+  {
+    n: 64, sn: "未济", u: "离", l: "坎", name: "火水未济",
+    jud: "亨，小狐汔济，濡其尾，无攸利。",
+    xiang: "火在水上，未济。君子以慎辨物居方。",
+    read: "还差最后一步，没到终点。别急着庆祝，把细节看住、稳住节奏，坚持到最后就能成。",
+    lx: ["初六：濡其尾，吝。", "九二：曳其轮，贞吉。", "六三：未济，征凶，利涉大川。", "九四：贞吉，悔亡，震用伐鬼方，三年有赏于大国。", "六五：贞吉，无悔，君子之光，有孚，吉。", "上九：有孚于饮酒，无咎，濡其首，有孚失是。"],
+  },
+];
+
+if (typeof module !== 'undefined' && module.exports) module.exports = { YI_HEX, YI_TRIGRAM_BITS };
+
+</script>
+  <script>
+/* meihua-core.js */
+/*
+ * 梅花心易 · 核心：农历转换、起卦推演与体用断卦。
+ * 先天八卦数：乾一、兑二、离三、震四、巽五、坎六、艮七、坤八。
+ * 起卦：时间起卦（年支 + 农历月 + 农历日 + 时辰）、报数起卦、字数起卦。
+ * 断卦：动爻所在之卦为用，另一卦为体；本卦看现状，互卦看过程，变卦看结果，
+ *       以体用五行生克为主，辅以月令旺衰。
+ */
+(function (root) {
+  'use strict';
+
+  const TRIGRAM_BITS = YI_TRIGRAM_BITS;
+  const MAP = {};
+  for (const h of YI_HEX) MAP[TRIGRAM_BITS[h.l] + TRIGRAM_BITS[h.u]] = h;
+
+  /* ── 八卦 ── */
+
+  const TRIGRAMS = {
+    1: {
+      num: 1, name: '乾', symbol: '☰', bits: '111', element: '金', nature: '天', image: '刚健',
+      keywords: '刚健、领导、金玉、圆物、长辈',
+      tiNote: '乾为天、为君、为父，主刚健果决。体卦得乾，问卦人多有主见、底气足，也容易偏强势、不肯低头。',
+      yongNote: '用卦为乾，事象多与领导长辈、金玉财物、规矩体制，或需要拍板决断的事有关。'
+    },
+    2: {
+      num: 2, name: '兑', symbol: '☱', bits: '110', element: '金', nature: '泽', image: '喜悦',
+      keywords: '喜悦、口舌、少女、金属、欠缺',
+      tiNote: '兑为泽、为少女、为口舌，主喜悦与沟通。体卦得兑，问卦人善言辞、重感受，也容易多思多虑。',
+      yongNote: '用卦为兑，事象多与口舌商谈、娱乐聚会、少女、金属器物，或带点缺憾的事有关。'
+    },
+    3: {
+      num: 3, name: '离', symbol: '☲', bits: '101', element: '火', nature: '火', image: '光明',
+      keywords: '光明、文书、礼仪、火、眼目',
+      tiNote: '离为火、为日、为文书，主光明与礼仪。体卦得离，问卦人重面子、有文采，情绪来得快，宜稳住心火。',
+      yongNote: '用卦为离，事象多与文书证件、名声宣传、礼仪宴请、火电眼目或中女有关。'
+    },
+    4: {
+      num: 4, name: '震', symbol: '☳', bits: '100', element: '木', nature: '雷', image: '奋动',
+      keywords: '震动、长男、车马、声音、决断',
+      tiNote: '震为雷、为动、为长男，主奋发与行动。体卦得震，问卦人干劲足、说动就动，但容易急躁。',
+      yongNote: '用卦为震，事象多与突然变动、消息声响、车马出行、长男，或需要果断出手的事有关。'
+    },
+    5: {
+      num: 5, name: '巽', symbol: '☴', bits: '011', element: '木', nature: '风', image: '顺入',
+      keywords: '风、消息、文书、进退、柔顺',
+      tiNote: '巽为风、为木、为长女，主顺入与消息。体卦得巽，问卦人处事灵活、善察言观色，但容易拿不定主意。',
+      yongNote: '用卦为巽，事象多与消息传递、文书合同、风、长女、进退权衡或收益相关。'
+    },
+    6: {
+      num: 6, name: '坎', symbol: '☵', bits: '010', element: '水', nature: '水', image: '险陷',
+      keywords: '水、险阻、隐伏、智谋、酒食',
+      tiNote: '坎为水、为险、为中男，主智谋与波折。体卦得坎，问卦人有心计、能扛事，但眼下心事较重，宜防暗礁。',
+      yongNote: '用卦为坎，事象多与险阻变动、隐情暗流、水、酒食、中男，或需要动脑筋谋划的事有关。'
+    },
+    7: {
+      num: 7, name: '艮', symbol: '☶', bits: '001', element: '土', nature: '山', image: '静止',
+      keywords: '山、阻隔、止静、门阙、稳重',
+      tiNote: '艮为山、为止、为少男，主稳重与停顿。体卦得艮，问卦人沉稳守成、心里有底，但容易原地踏步。',
+      yongNote: '用卦为艮，事象多与阻隔停顿、门庭房产、山路田土、少男，或需要耐心等待的事有关。'
+    },
+    8: {
+      num: 8, name: '坤', symbol: '☷', bits: '000', element: '土', nature: '地', image: '柔顺',
+      keywords: '大地、柔顺、承载、田土、众人',
+      tiNote: '坤为地、为母、为众，主柔顺承载。体卦得坤，问卦人踏实肯干、能容人，也容易操心受累。',
+      yongNote: '用卦为坤，事象多与田土房产、大众事务、长辈母亲、布帛五谷，或需要协作承担的事有关。'
+    }
+  };
+
+  const BY_BITS = {};
+  for (const k of Object.keys(TRIGRAMS)) BY_BITS[TRIGRAMS[k].bits] = TRIGRAMS[k].num;
+
+  const SHENG = { 木: '火', 火: '土', 土: '金', 金: '水', 水: '木' };
+  const KE = { 木: '土', 土: '水', 水: '火', 火: '金', 金: '木' };
+
+  /* ── 体用生克 ── */
+
+  const STAGES = {
+    ben: { name: '本卦', role: '现状' },
+    hu: { name: '互卦', role: '过程' },
+    bian: { name: '变卦', role: '结果' }
+  };
+
+  function relation(ti, yong) {
+    if (ti === yong) {
+      return {
+        code: 'bihe', label: '体用比和', short: '比和 · 吉', tone: 'good', score: 1.5,
+        desc: '体用同属一行，比和相助：彼此合拍、人和为贵，事情推进平顺。'
+      };
+    }
+    if (SHENG[yong] === ti) {
+      return {
+        code: 'yong-sheng-ti', label: '用生体', short: '用生体 · 吉', tone: 'good', score: 2.5,
+        desc: '用卦生体卦，是外来得助之象：有人帮衬、机会主动靠近，做事顺手，容易有进益。'
+      };
+    }
+    if (KE[ti] === yong) {
+      return {
+        code: 'ti-ke-yong', label: '体克用', short: '体克用 · 吉（需费力）', tone: 'ok', score: 1.0,
+        desc: '体卦克用卦，事在掌握之中：靠自己的本事能拿下来，只是要费些力气。'
+      };
+    }
+    if (SHENG[ti] === yong) {
+      return {
+        code: 'ti-sheng-yong', label: '体生用', short: '体生用 · 耗', tone: 'warn', score: -0.5,
+        desc: '体卦生用卦，自身之气外泄：付出多、回报慢，容易为他人或此事操劳，宜量力而行。'
+      };
+    }
+    return {
+      code: 'yong-ke-ti', label: '用克体', short: '用克体 · 凶', tone: 'bad', score: -2.0,
+      desc: '用卦克体卦，外势压身：阻力明显，容易受制于人于事，不宜硬碰。'
+    };
+  }
+
+  /* ── 月令旺衰 ── */
+
+  const MONTH_SEASON = {
+    1: { season: '春', ling: '木', label: '正月（寅月）', lingText: '春季木旺' },
+    2: { season: '春', ling: '木', label: '二月（卯月）', lingText: '春季木旺' },
+    3: { season: '季春', ling: '土', label: '三月（辰月）', lingText: '季春土旺' },
+    4: { season: '夏', ling: '火', label: '四月（巳月）', lingText: '夏季火旺' },
+    5: { season: '夏', ling: '火', label: '五月（午月）', lingText: '夏季火旺' },
+    6: { season: '季夏', ling: '土', label: '六月（未月）', lingText: '季夏土旺' },
+    7: { season: '秋', ling: '金', label: '七月（申月）', lingText: '秋季金旺' },
+    8: { season: '秋', ling: '金', label: '八月（酉月）', lingText: '秋季金旺' },
+    9: { season: '季秋', ling: '土', label: '九月（戌月）', lingText: '季秋土旺' },
+    10: { season: '冬', ling: '水', label: '十月（亥月）', lingText: '冬季水旺' },
+    11: { season: '冬', ling: '水', label: '冬月（子月）', lingText: '冬季水旺' },
+    12: { season: '季冬', ling: '土', label: '腊月（丑月）', lingText: '季冬土旺' }
+  };
+
+  function seasonState(element, month) {
+    const ms = MONTH_SEASON[month] || MONTH_SEASON[1];
+    const L = ms.ling;
+    let state, adj, desc;
+    if (element === L) {
+      state = '旺'; adj = 0.4;
+      desc = '体卦属' + element + '，正逢' + ms.lingText + '，当令而旺，底气足、扛得住事。';
+    } else if (SHENG[L] === element) {
+      state = '相'; adj = 0.25;
+      desc = '体卦属' + element + '，得' + ms.lingText + '相生，体气较旺，做事有助力。';
+    } else if (SHENG[element] === L) {
+      state = '休'; adj = -0.15;
+      desc = '体卦属' + element + '，生助月令而泄气，体气偏弱，容易操劳。';
+    } else if (KE[element] === L) {
+      state = '囚'; adj = -0.3;
+      desc = '体卦属' + element + '，克月令而受困，体气偏弱，行事宜量力。';
+    } else {
+      state = '死'; adj = -0.5;
+      desc = '体卦属' + element + '，被月令所克，体气最弱，不宜硬撑。';
+    }
+    return {
+      month: month, season: ms.season, ling: L, label: ms.label, lingText: ms.lingText,
+      state: state, adj: adj, desc: desc, short: desc.split('，')[1]
+    };
+  }
+
+  /* ── 综合评断 ── */
+
+  const VERDICTS = [
+    {
+      code: 'ji', label: '吉', min: 4.0,
+      text: '体用得助、卦气相扶，整体走势顺遂，可以积极推进。',
+      advice: '看准了就着手去做，顺势而为；成事之后也别把话说满、把事做绝。'
+    },
+    {
+      code: 'pianji', label: '偏吉', min: 1.5,
+      text: '整体偏顺，虽有小波折，把握得当多半能成。',
+      advice: '大方向可以往前走，细节上多留一分余地，遇到小阻碍不必气馁。'
+    },
+    {
+      code: 'ping', label: '平', min: -0.1,
+      text: '吉凶参半，成败更多取决于自身的把握与应对。',
+      advice: '不宜冒进，也不必退缩；先把能掌控的部分做好，再顺势而动。'
+    },
+    {
+      code: 'piannan', label: '偏难', min: -2.8,
+      text: '阻力偏多，做起来比较费力，结果难一蹴而就。',
+      advice: '放慢节奏、先稳住基本盘，少做无谓消耗，等条件变化再发力。'
+    },
+    {
+      code: 'nan', label: '难', min: -Infinity,
+      text: '体气受制明显，眼下不宜强求，勉强推进容易吃力不讨好。',
+      advice: '宁可守静待时，保住底线、减少损耗；换个时机或换个方向再图。'
+    }
+  ];
+
+  function verdictOf(score) {
+    for (const v of VERDICTS) {
+      if (score >= v.min) return v;
+    }
+    return VERDICTS[VERDICTS.length - 1];
+  }
+
+  function comboAdvice(benRel, huRel, bianRel) {
+    const start = benRel.score > 0;
+    const end = bianRel.score > 0;
+    const mid = huRel.score > 0;
+    if (start && end) {
+      if (!mid) return '开头和结果都偏顺，只是中间过程会有些磨人，耐心熬过去便是。';
+      return '本卦与变卦都来得助，前后呼应，可以放手推进；中间纵有小波折，也不碍大局。';
+    }
+    if (!start && end) {
+      return '开头虽然有阻力，后势却逐渐转顺：先稳住，别在起步阶段就下结论，越往后越有转机。';
+    }
+    if (start && !end) {
+      return '开局不错，后劲却容易走弱：趁着顺的时候把该定的定下来，及早留好退路，见好就收。';
+    }
+    if (mid) return '前后都偏吃力，中间纵有短暂转机，也别把一时的顺利当作定局。';
+    return '前后都偏费力，中间也少助力：眼下宜守不宜攻，先保住基本盘。';
+  }
+
+  /* ── 爻位提示 ── */
+
+  const POS_NAMES = ['初爻', '二爻', '三爻', '四爻', '五爻', '上爻'];
+  const POS_SHORT = ['初', '二', '三', '四', '五', '上'];
+
+  const POSITION_ADVICE = [
+    '初爻主事之始，根基未稳：开头宜稳，先把第一步走扎实，别急着要结果。',
+    '二爻主自身处境，居中得位：守住本分、踏实去做，多半不会差。',
+    '三爻居内外之交，进退易失据：这一步最容易反复，想清楚再动，别逞一时之快。',
+    '四爻近尊位而多虑，事情牵连多：放低姿态、多沟通，别单打独斗。',
+    '五爻主事之成，是关键位置：成败多在此处，走正道、稳住节奏，可望成事。',
+    '上爻主事之终，物极则反：到了收尾阶段，见好就收，别硬撑到底。'
+  ];
+
+  function lineTag(i, bits) {
+    const num = bits[i] === '1' ? '九' : '六';
+    if (i === 0) return '初' + num;
+    if (i === 5) return '上' + num;
+    return num + POS_SHORT[i];
+  }
+
+  function yaoText(ly) {
+    const k = ly.indexOf('：');
+    return k >= 0 ? ly.slice(k + 1) : ly;
+  }
+
+  /* ── 农历（1900–2100） ── */
+
+  const LUNAR_INFO = [
+    0x04bd8, 0x04ae0, 0x0a570, 0x054d5, 0x0d260, 0x0d950, 0x16554, 0x056a0, 0x09ad0, 0x055d2, // 1900-1909
+    0x04ae0, 0x0a5b6, 0x0a4d0, 0x0d250, 0x1d255, 0x0b540, 0x0d6a0, 0x0ada2, 0x095b0, 0x14977, // 1910-1919
+    0x04970, 0x0a4b0, 0x0b4b5, 0x06a50, 0x06d40, 0x1ab54, 0x02b60, 0x09570, 0x052f2, 0x04970, // 1920-1929
+    0x06566, 0x0d4a0, 0x0ea50, 0x06e95, 0x05ad0, 0x02b60, 0x186e3, 0x092e0, 0x1c8d7, 0x0c950, // 1930-1939
+    0x0d4a0, 0x1d8a6, 0x0b550, 0x056a0, 0x1a5b4, 0x025d0, 0x092d0, 0x0d2b2, 0x0a950, 0x0b557, // 1940-1949
+    0x06ca0, 0x0b550, 0x15355, 0x04da0, 0x0a5b0, 0x14573, 0x052b0, 0x0a9a8, 0x0e950, 0x06aa0, // 1950-1959
+    0x0aea6, 0x0ab50, 0x04b60, 0x0aae4, 0x0a570, 0x05260, 0x0f263, 0x0d950, 0x05b57, 0x056a0, // 1960-1969
+    0x096d0, 0x04dd5, 0x04ad0, 0x0a4d0, 0x0d4d4, 0x0d250, 0x0d558, 0x0b540, 0x0b6a0, 0x195a6, // 1970-1979
+    0x095b0, 0x049b0, 0x0a974, 0x0a4b0, 0x0b27a, 0x06a50, 0x06d40, 0x0af46, 0x0ab60, 0x09570, // 1980-1989
+    0x04af5, 0x04970, 0x064b0, 0x074a3, 0x0ea50, 0x06b58, 0x055c0, 0x0ab60, 0x096d5, 0x092e0, // 1990-1999
+    0x0c960, 0x0d954, 0x0d4a0, 0x0da50, 0x07552, 0x056a0, 0x0abb7, 0x025d0, 0x092d0, 0x0cab5, // 2000-2009
+    0x0a950, 0x0b4a0, 0x0baa4, 0x0ad50, 0x055d9, 0x04ba0, 0x0a5b0, 0x15176, 0x052b0, 0x0a930, // 2010-2019
+    0x07954, 0x06aa0, 0x0ad50, 0x05b52, 0x04b60, 0x0a6e6, 0x0a4e0, 0x0d260, 0x0ea65, 0x0d530, // 2020-2029
+    0x05aa0, 0x076a3, 0x096d0, 0x04afb, 0x04ad0, 0x0a4d0, 0x1d0b6, 0x0d250, 0x0d520, 0x0dd45, // 2030-2039
+    0x0b5a0, 0x056d0, 0x055b2, 0x049b0, 0x0a577, 0x0a4b0, 0x0aa50, 0x1b255, 0x06d20, 0x0ada0, // 2040-2049
+    0x14b63, 0x09370, 0x049f8, 0x04970, 0x064b0, 0x168a6, 0x0ea50, 0x06b20, 0x1a6c4, 0x0aae0, // 2050-2059
+    0x092e0, 0x0d2e3, 0x0c960, 0x0d557, 0x0d4a0, 0x0da50, 0x05d55, 0x056a0, 0x0a6d0, 0x055d4, // 2060-2069
+    0x052d0, 0x0a9b8, 0x0a950, 0x0b4a0, 0x0b6a6, 0x0ad50, 0x055a0, 0x0aba4, 0x0a5b0, 0x052b0, // 2070-2079
+    0x0b273, 0x06930, 0x07337, 0x06aa0, 0x0ad50, 0x14b55, 0x04b60, 0x0a570, 0x054e4, 0x0d160, // 2080-2089
+    0x0e968, 0x0d520, 0x0daa0, 0x16aa6, 0x056d0, 0x04ae0, 0x0a9d4, 0x0a2d0, 0x0d150, 0x0f252, // 2090-2099
+    0x0d520 // 2100
+  ];
+
+  const ZHI = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+  const GAN = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+  const LUNAR_MONTH_NAMES = ['', '正月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '冬月', '腊月'];
+  const DAY_DIGITS = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+
+  function mod(n, m) {
+    return ((n % m) + m) % m;
+  }
+
+  function leapMonth(y) {
+    return LUNAR_INFO[y - 1900] & 0xf;
+  }
+
+  function leapDays(y) {
+    if (!leapMonth(y)) return 0;
+    return LUNAR_INFO[y - 1900] & 0x10000 ? 30 : 29;
+  }
+
+  function monthDays(y, m) {
+    return LUNAR_INFO[y - 1900] & (0x10000 >> m) ? 30 : 29;
+  }
+
+  function yearDays(y) {
+    let sum = 348;
+    for (let i = 0x8000; i > 0x8; i >>= 1) {
+      if (LUNAR_INFO[y - 1900] & i) sum += 1;
+    }
+    return sum + leapDays(y);
+  }
+
+  function solarToLunar(y, m, d) {
+    let offset = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(1900, 0, 31)) / 86400000);
+    let i, temp = 0;
+    for (i = 1900; i < 2101 && offset > 0; i++) {
+      temp = yearDays(i);
+      offset -= temp;
+    }
+    if (offset < 0) {
+      offset += temp;
+      i--;
+    }
+    const year = i;
+    const leap = leapMonth(year);
+    let isLeap = false;
+    for (i = 1; i < 13 && offset > 0; i++) {
+      if (leap > 0 && i === leap + 1 && !isLeap) {
+        --i;
+        isLeap = true;
+        temp = leapDays(year);
+      } else {
+        temp = monthDays(year, i);
+      }
+      if (isLeap && i === leap + 1) isLeap = false;
+      offset -= temp;
+    }
+    if (offset === 0 && leap > 0 && i === leap + 1) {
+      if (isLeap) {
+        isLeap = false;
+      } else {
+        isLeap = true;
+        --i;
+      }
+    }
+    if (offset < 0) {
+      offset += temp;
+      --i;
+    }
+    return { year: year, month: i, day: offset + 1, isLeap: isLeap };
+  }
+
+  function dayName(d) {
+    if (d === 10) return '初十';
+    if (d === 20) return '二十';
+    if (d === 30) return '三十';
+    const tens = ['初', '十', '廿'];
+    return tens[Math.floor(d / 10)] + DAY_DIGITS[(d % 10) - 1];
+  }
+
+  function lunarInfoOf(y, m, d) {
+    const l = solarToLunar(y, m, d);
+    const yIdx = mod(l.year - 4, 12);
+    const gz = GAN[mod(l.year - 4, 10)] + ZHI[yIdx];
+    const monthName = (l.isLeap ? '闰' : '') + LUNAR_MONTH_NAMES[l.month];
+    return {
+      year: l.year,
+      month: l.month,
+      day: l.day,
+      isLeap: l.isLeap,
+      yearGZ: gz,
+      yearBranchIdx: yIdx,
+      yearBranch: ZHI[yIdx],
+      yearBranchNum: yIdx + 1,
+      monthName: monthName,
+      dayName: dayName(l.day),
+      text: gz + '年 ' + monthName + dayName(l.day)
+    };
+  }
+
+  /* ── 时辰 ── */
+
+  function hourBranch(hour) {
+    const idx = Math.floor(((hour + 1) % 24) / 2);
+    return { idx: idx, name: ZHI[idx], num: idx + 1 };
+  }
+
+  /* ── 起卦辅助 ── */
+
+  function trigramOf(num) {
+    return TRIGRAMS[num];
+  }
+
+  function rem8(n) {
+    const r = n % 8;
+    return { rem: r, num: r || 8 };
+  }
+
+  function rem6(n) {
+    const r = n % 6;
+    return { rem: r, num: r || 6 };
+  }
+
+  function divText(expr, divisor, result) {
+    return expr + ' ÷ ' + divisor + ' ' + (result.rem === 0 ? '整除' : '余 ' + result.rem) + ' → ' + trigramOf(result.num).name + '（' + result.num + '）';
+  }
+
+  function movingLabel(m) {
+    return POS_NAMES[m - 1] + '动';
+  }
+
+  function cleanChars(text) {
+    const noise = /[\s\u3000，。、；：？！“”‘’（）《》〈〉【】「」『』…—·,.;:?!"'()\[\]{}<>\/\\|~`@#$%^&*_+=\-]/g;
+    return Array.from(String(text || '').replace(noise, ''));
+  }
+
+  /* ── 三种起卦法 ── */
+
+  function castTime(date) {
+    const src = date instanceof Date ? date : new Date(date);
+    const hour = src.getHours();
+    // 晚子时（23:00–23:59）按次日子时论，农历日期进一天
+    const base = new Date(src.getFullYear(), src.getMonth(), src.getDate());
+    const lateZi = hour === 23;
+    if (lateZi) base.setDate(base.getDate() + 1);
+    const lunar = lunarInfoOf(base.getFullYear(), base.getMonth() + 1, base.getDate());
+    const hb = hourBranch(hour);
+    const y = lunar.yearBranchNum;
+    const m = lunar.month;
+    const d = lunar.day;
+    const h = hb.num;
+    const sum1 = y + m + d;
+    const sum2 = sum1 + h;
+    const u = rem8(sum1);
+    const l = rem8(sum2);
+    const mv = rem6(sum2);
+    const steps = [
+      { k: '年支', v: lunar.yearGZ + '年，' + lunar.yearBranch + ' = ' + y },
+      { k: '月日', v: '农历' + lunar.monthName + lunar.dayName + '，' + m + ' 月 ' + d + ' 日' },
+      { k: '时辰', v: hb.name + '时 = ' + h + (lateZi ? '（晚子时按次日论）' : '') },
+      { k: '上卦', v: divText('（' + y + ' + ' + m + ' + ' + d + '）= ' + sum1, 8, u) },
+      { k: '下卦', v: divText(sum1 + ' + ' + h + ' = ' + sum2, 8, l) },
+      { k: '动爻', v: sum2 + ' ÷ 6 ' + (mv.rem === 0 ? '整除' : '余 ' + mv.rem) + ' → ' + movingLabel(mv.num) }
+    ];
+    const pad = function (n) { return String(n).padStart(2, '0'); };
+    return {
+      method: 'time',
+      at: src.toISOString(),
+      lunarMonth: m,
+      lunar: lunar,
+      hourBranch: hb,
+      lateZi: lateZi,
+      sum1: sum1,
+      sum2: sum2,
+      upperNum: u.num,
+      lowerNum: l.num,
+      movingNum: mv.num,
+      headline: lunar.text + ' · ' + hb.name + '时',
+      detail: src.getFullYear() + '-' + pad(src.getMonth() + 1) + '-' + pad(src.getDate()) + ' ' + pad(hour) + ':' + pad(src.getMinutes()),
+      steps: steps,
+      inputs: { y: y, m: m, d: d, h: h }
+    };
+  }
+
+  function castNumbers(a, b, c, when) {
+    const whenDate = when instanceof Date ? when : new Date(when || Date.now());
+    const lunarMonth = solarToLunar(whenDate.getFullYear(), whenDate.getMonth() + 1, whenDate.getDate()).month;
+    const u = rem8(a);
+    const l = rem8(b);
+    const three = c != null;
+    const mv = rem6(three ? c : a + b);
+    const names = [a, b];
+    if (three) names.push(c);
+    const steps = [
+      { k: '上卦', v: divText(String(a), 8, u) },
+      { k: '下卦', v: divText(String(b), 8, l) },
+      {
+        k: '动爻',
+        v: three
+          ? String(c) + ' ÷ 6 ' + (mv.rem === 0 ? '整除' : '余 ' + mv.rem) + ' → ' + movingLabel(mv.num)
+          : a + ' + ' + b + ' = ' + (a + b) + '，' + (a + b) + ' ÷ 6 ' + (mv.rem === 0 ? '整除' : '余 ' + mv.rem) + ' → ' + movingLabel(mv.num)
+      }
+    ];
+    return {
+      method: 'numbers',
+      at: whenDate.toISOString(),
+      lunarMonth: lunarMonth,
+      a: a,
+      b: b,
+      c: three ? c : null,
+      sum: a + b,
+      upperNum: u.num,
+      lowerNum: l.num,
+      movingNum: mv.num,
+      headline: (three ? '三数起卦 · ' : '两数起卦 · ') + names.join(' · '),
+      detail: '报数 ' + names.join('、'),
+      steps: steps,
+      inputs: { a: a, b: b, c: three ? c : null }
+    };
+  }
+
+  function castChars(text, when) {
+    const whenDate = when instanceof Date ? when : new Date(when || Date.now());
+    const clean = cleanChars(text).join('');
+    const n = clean.length;
+    const upperHalf = Math.floor(n / 2);
+    const lowerHalf = n - upperHalf;
+    const u = rem8(upperHalf);
+    const l = rem8(lowerHalf);
+    const hb = hourBranch(whenDate.getHours());
+    const total = n + hb.num;
+    const mv = rem6(total);
+    const lunarMonth = solarToLunar(whenDate.getFullYear(), whenDate.getMonth() + 1, whenDate.getDate()).month;
+    const steps = [
+      { k: '字数', v: '「' + clean + '」共 ' + n + ' 字，上取 ' + upperHalf + ' 字、下取 ' + lowerHalf + ' 字' },
+      { k: '上卦', v: divText(String(upperHalf), 8, u) },
+      { k: '下卦', v: divText(String(lowerHalf), 8, l) },
+      { k: '动爻', v: n + ' + ' + hb.name + '时（' + hb.num + '）= ' + total + '，' + total + ' ÷ 6 ' + (mv.rem === 0 ? '整除' : '余 ' + mv.rem) + ' → ' + movingLabel(mv.num) }
+    ];
+    return {
+      method: 'chars',
+      at: whenDate.toISOString(),
+      lunarMonth: lunarMonth,
+      text: clean,
+      n: n,
+      upperHalf: upperHalf,
+      lowerHalf: lowerHalf,
+      hourBranch: hb,
+      total: total,
+      upperNum: u.num,
+      lowerNum: l.num,
+      movingNum: mv.num,
+      headline: '字占 · 「' + clean + '」共 ' + n + ' 字',
+      detail: '共 ' + n + ' 字 · ' + hb.name + '时动',
+      steps: steps,
+      inputs: { text: clean, hourNum: hb.num }
+    };
+  }
+
+  /* ── 排盘与断卦 ── */
+
+  function analyze(cast) {
+    const upper = TRIGRAMS[cast.upperNum];
+    const lower = TRIGRAMS[cast.lowerNum];
+    const movingNum = cast.movingNum;
+    const movingIdx = movingNum - 1;
+
+    // 六爻自下而上：下卦三爻 + 上卦三爻
+    const benBits = lower.bits + upper.bits;
+    const ben = MAP[benBits];
+
+    // 互卦：二三四爻为下互，三四五爻为上互
+    const huLowerBits = benBits[1] + benBits[2] + benBits[3];
+    const huUpperBits = benBits[2] + benBits[3] + benBits[4];
+    const huLower = TRIGRAMS[BY_BITS[huLowerBits]];
+    const huUpper = TRIGRAMS[BY_BITS[huUpperBits]];
+    const hu = MAP[huLowerBits + huUpperBits];
+
+    // 变卦：动爻阴阳互变
+    const arr = benBits.split('');
+    arr[movingIdx] = arr[movingIdx] === '1' ? '0' : '1';
+    const bianBits = arr.join('');
+    const bian = MAP[bianBits];
+
+    // 体用：动爻在下卦则下卦为用、上卦为体；动爻在上卦则上卦为用、下卦为体
+    const movingInLower = movingNum <= 3;
+    const ti = movingInLower ? upper : lower;
+    const yong = movingInLower ? lower : upper;
+    const bianYong = TRIGRAMS[BY_BITS[movingInLower ? bianBits.slice(0, 3) : bianBits.slice(3, 6)]];
+    const huTi = movingInLower ? huUpper : huLower;
+    const huYong = movingInLower ? huLower : huUpper;
+
+    const benRel = relation(ti.element, yong.element);
+    const huRel = relation(huTi.element, huYong.element);
+    const bianRel = relation(ti.element, bianYong.element);
+
+    const season = seasonState(ti.element, cast.lunarMonth || 1);
+    const score = benRel.score * 1.0 + huRel.score * 0.6 + bianRel.score * 1.2 + season.adj;
+    const verdict = verdictOf(score);
+
+    const movingTag = lineTag(movingIdx, benBits);
+    const combo = comboAdvice(benRel, huRel, bianRel);
+
+    const quotes = [
+      { src: '本卦 · ' + ben.name + ' · 卦辞', text: ben.jud, tag: '' },
+      { src: '动爻 · ' + ben.name + ' · ' + movingTag, text: yaoText(ben.lx[movingIdx]), tag: '动爻' },
+      { src: '互卦 · ' + hu.name + ' · 卦辞', text: hu.jud, tag: '' },
+      { src: '变卦 · ' + bian.name + ' · 卦辞', text: bian.jud, tag: '' }
+    ];
+
+    const res = {
+      cast: cast,
+      upper: upper,
+      lower: lower,
+      ben: ben,
+      hu: hu,
+      bian: bian,
+      benBits: benBits,
+      huBits: huLowerBits + huUpperBits,
+      bianBits: bianBits,
+      huLower: huLower,
+      huUpper: huUpper,
+      movingNum: movingNum,
+      movingIdx: movingIdx,
+      movingInLower: movingInLower,
+      movingTag: movingTag,
+      movingName: POS_NAMES[movingIdx],
+      ti: ti,
+      yong: yong,
+      huTi: huTi,
+      huYong: huYong,
+      bianYong: bianYong,
+      benRel: benRel,
+      huRel: huRel,
+      bianRel: bianRel,
+      season: season,
+      score: Math.round(score * 100) / 100,
+      verdict: verdict,
+      combo: combo,
+      quotes: quotes,
+      stages: [
+        { key: 'ben', name: '本卦', role: '现状', hex: ben, bits: benBits, ti: ti, yong: yong, rel: benRel, tiLabel: movingInLower ? '上卦' : '下卦', yongLabel: movingInLower ? '下卦' : '上卦' },
+        { key: 'hu', name: '互卦', role: '过程', hex: hu, bits: huLowerBits + huUpperBits, ti: huTi, yong: huYong, rel: huRel, tiLabel: movingInLower ? '上互' : '下互', yongLabel: movingInLower ? '下互' : '上互' },
+        { key: 'bian', name: '变卦', role: '结果', hex: bian, bits: bianBits, ti: ti, yong: bianYong, rel: bianRel, tiLabel: movingInLower ? '上卦' : '下卦', yongLabel: movingInLower ? '下卦（变）' : '上卦（变）' }
+      ]
+    };
+
+    res.reading = buildReading(res);
+    return res;
+  }
+
+  function buildReading(res) {
+    const ben = res.ben;
+    const hu = res.hu;
+    const bian = res.bian;
+    const ti = res.ti;
+    const yong = res.yong;
+    const bY = res.bianYong;
+
+    const now =
+      '本卦' + ben.name + '（' + res.upper.name + '上' + res.lower.name + '下）：' +
+      ti.name + '（' + ti.element + '）为体，' + yong.name + '（' + yong.element + '）为用，' + res.benRel.label + '。' +
+      res.benRel.desc + ' ' + yong.yongNote;
+
+    const mid =
+      '互卦' + hu.name + '由本卦中间四爻交互而成，主事情的中间过程。互卦以' +
+      res.huTi.name + '（' + res.huTi.element + '）为体、' + res.huYong.name + '（' + res.huYong.element + '）为用，' +
+      res.huRel.label + '。' + res.huRel.desc;
+
+    const end =
+      res.movingName + '发动，' + yong.name + '卦变为' + bY.name + '卦，得变卦' + bian.name + '，主事情的最终走向。变卦仍以' +
+      ti.name + '（' + ti.element + '）为体、' + bY.name + '（' + bY.element + '）为用，' + res.bianRel.label + '。' + res.bianRel.desc;
+
+    const self =
+      '体卦为' + ti.name + '，' + ti.tiNote + ' 起卦时值农历' + res.season.label + '，' + res.season.lingText + '，' + res.season.desc;
+
+    const whole =
+      '综合本卦、互卦、变卦的体用生克，此卦评为「' + res.verdict.label + '」。' + res.verdict.text + res.combo;
+
+    const guide =
+      '动爻落在' + res.movingName + '，' + POSITION_ADVICE[res.movingIdx] + ' ' + res.verdict.advice;
+
+    return [
+      { key: 'whole', label: '总断', text: whole },
+      { key: 'now', label: '现状 · 本卦', text: now },
+      { key: 'mid', label: '过程 · 互卦', text: mid },
+      { key: 'end', label: '结果 · 变卦', text: end },
+      { key: 'self', label: '自身 · 体卦', text: self },
+      { key: 'guide', label: '动爻 · 建议', text: guide }
+    ];
+  }
+
+  /* ── 校验（读取历史记录用） ── */
+
+  function validCast(c) {
+    if (!c || typeof c !== 'object') return false;
+    if (['time', 'numbers', 'chars'].indexOf(c.method) === -1) return false;
+    if (!(c.upperNum >= 1 && c.upperNum <= 8)) return false;
+    if (!(c.lowerNum >= 1 && c.lowerNum <= 8)) return false;
+    if (!(c.movingNum >= 1 && c.movingNum <= 6)) return false;
+    if (!(c.lunarMonth >= 1 && c.lunarMonth <= 12)) return false;
+    if (!Array.isArray(c.steps)) return false;
+    return true;
+  }
+
+  const METHOD_NAMES = { time: '时间起卦', numbers: '报数起卦', chars: '字数起卦' };
+
+  function castTitle(cast) {
+    return METHOD_NAMES[cast.method] || '起卦';
+  }
+
+  const API = {
+    TRIGRAMS: TRIGRAMS,
+    MAP: MAP,
+    METHOD_NAMES: METHOD_NAMES,
+    POS_NAMES: POS_NAMES,
+    POSITION_ADVICE: POSITION_ADVICE,
+    VERDICTS: VERDICTS,
+    STAGES: STAGES,
+    solarToLunar: solarToLunar,
+    lunarInfoOf: lunarInfoOf,
+    hourBranch: hourBranch,
+    dayName: dayName,
+    castTime: castTime,
+    castNumbers: castNumbers,
+    castChars: castChars,
+    cleanChars: cleanChars,
+    analyze: analyze,
+    relation: relation,
+    seasonState: seasonState,
+    lineTag: lineTag,
+    yaoText: yaoText,
+    movingLabel: movingLabel,
+    castTitle: castTitle,
+    validCast: validCast
+  };
+
+  root.MEIHUA = API;
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+  <script>
+/* ai.js */
+/*
+ * 梅花心易 · AI 深度解读：读取用户自备的大模型 API Key，浏览器直连 OpenAI 兼容接口。
+ * Key 只存本机 localStorage，不经过任何中间服务器。
+ */
+(function (root) {
+  'use strict';
+
+  const STORE_KEY = 'meihua.ai.v1';
+
+  const PRESETS = {
+    deepseek: { name: 'DeepSeek', base: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },
+    qwen: { name: '通义千问', base: 'https://dashscope.aliyuncs.com/compatible-mode/v1', model: 'qwen-plus' },
+    kimi: { name: 'Kimi', base: 'https://api.moonshot.cn/v1', model: 'kimi-latest' },
+    zhipu: { name: '智谱 GLM', base: 'https://open.bigmodel.cn/api/paas/v4', model: 'glm-4-flash' },
+    openai: { name: 'OpenAI', base: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
+    custom: { name: '自定义', base: '', model: '' }
+  };
+
+  let cache;
+  let loaded = false;
+
+  function normalize(c) {
+    const provider = c && PRESETS[c.provider] ? c.provider : 'custom';
+    const preset = PRESETS[provider];
+    return {
+      provider: provider,
+      key: String((c && c.key) || '').trim(),
+      base: String((c && c.base) || preset.base || '').trim(),
+      model: String((c && c.model) || preset.model || '').trim()
+    };
+  }
+
+  function getConfig() {
+    if (loaded) return cache;
+    loaded = true;
+    cache = null;
+    try {
+      const raw = root.localStorage.getItem(STORE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') cache = normalize(parsed);
+      }
+    } catch (e) {
+      cache = null;
+    }
+    return cache;
+  }
+
+  function saveConfig(c) {
+    const cfg = normalize(c);
+    cache = cfg;
+    loaded = true;
+    try {
+      root.localStorage.setItem(STORE_KEY, JSON.stringify(cfg));
+    } catch (e) {}
+    return cfg;
+  }
+
+  function clearConfig() {
+    cache = null;
+    loaded = true;
+    try {
+      root.localStorage.removeItem(STORE_KEY);
+    } catch (e) {}
+  }
+
+  function isReady(cfg) {
+    return !!(cfg && cfg.key && cfg.base && cfg.model);
+  }
+
+  const SYSTEM_PROMPT = [
+    '你是一位精通《梅花易数》体用生克之法、说话通俗温和的解卦顾问。用户带着一个具体的问题起了一卦，请你针对他的问题来解这一卦，而不是泛泛地讲卦。',
+    '要求：',
+    '1. 开头第一句直接给出针对问题的结论（偏顺、偏难，还是需要什么条件），明确但不绝对。',
+    '2. 接着分 3~4 个短段落（可用「1.」「2.」这类序号开头），围绕体用生克来讲：体卦代表问卦人自己，用卦代表所问之事或对方；本卦看现状，互卦看中间过程，变卦看最终走向；再结合动爻爻辞、卦象取象与月令旺衰，说明现在的处境、接下来的变化趋势、关键点或风险、可以怎么做。如果问的是时机或选择，就正面回应时机或选择。',
+    '3. 全程用大白话，少用术语；必须提到的术语随手用白话解释；引用经文时顺手翻成白话。',
+    '4. 态度务实积极，强调事在人为，不渲染宿命，不吓唬人。',
+    '5. 涉及健康、法律、投资等重大事项，只作文化参考，提醒用户咨询专业人士。',
+    '6. 全文 350~550 字，纯文本分段，不要使用 #、*、- 等 Markdown 符号。'
+  ].join('\n');
+
+  function buildMessages(question, res) {
+    const cast = res.cast;
+    const lines = [];
+
+    lines.push('【所问】' + question);
+    lines.push('');
+    lines.push('【起卦方式】' + MEIHUA.castTitle(cast) + '：' + cast.headline);
+    cast.steps.forEach(function (s) {
+      lines.push('- ' + s.k + '：' + s.v);
+    });
+    lines.push('');
+    lines.push('【卦象】');
+    lines.push('本卦：' + res.ben.name + '（第' + res.ben.n + '卦，' + res.upper.name + '上' + res.lower.name + '下）');
+    lines.push('本卦卦辞：' + res.ben.jud);
+    lines.push('本卦大象：' + res.ben.xiang);
+    lines.push('互卦：' + res.hu.name + '（第' + res.hu.n + '卦，' + res.huUpper.name + '上' + res.huLower.name + '下）');
+    lines.push('互卦卦辞：' + res.hu.jud);
+    lines.push('变卦：' + res.bian.name + '（第' + res.bian.n + '卦，' + (res.movingInLower ? res.upper.name + '上' + res.bianYong.name + '下' : res.bianYong.name + '上' + res.lower.name + '下') + '）');
+    lines.push('变卦卦辞：' + res.bian.jud);
+    lines.push('动爻：第' + res.movingNum + '爻（' + res.movingName + '，' + res.ben.name + '·' + res.movingTag + '）');
+    lines.push('');
+    lines.push('【体用生克】');
+    lines.push('体卦（代表问卦人）：' + res.ti.name + '，五行属' + res.ti.element);
+    lines.push('本卦用卦（所问之事）：' + res.yong.name + '，五行属' + res.yong.element + ' → ' + res.benRel.label + '。' + res.benRel.desc);
+    lines.push('互卦（中间过程）：体 ' + res.huTi.name + '（' + res.huTi.element + '）、用 ' + res.huYong.name + '（' + res.huYong.element + '）→ ' + res.huRel.label + '。' + res.huRel.desc);
+    lines.push('变卦用卦（结果走向）：' + res.bianYong.name + '，五行属' + res.bianYong.element + ' → ' + res.bianRel.label + '。' + res.bianRel.desc);
+    lines.push('月令旺衰：' + res.season.label + '，' + res.season.lingText + '；' + res.season.desc);
+    lines.push('综合评定：' + res.verdict.label + '。' + res.verdict.text + res.combo);
+    lines.push('');
+    lines.push('【重点原文】');
+    lines.push('[动爻] ' + res.ben.name + ' · ' + res.movingTag + '：' + MEIHUA.yaoText(res.ben.lx[res.movingIdx]));
+    lines.push('- 本卦卦辞：' + res.ben.jud);
+    lines.push('- 变卦卦辞：' + res.bian.jud);
+    lines.push('');
+    lines.push('【白话参考】');
+    lines.push('本卦 ' + res.ben.name + '：' + res.ben.read);
+    lines.push('互卦 ' + res.hu.name + '：' + res.hu.read);
+    lines.push('变卦 ' + res.bian.name + '：' + res.bian.read);
+    lines.push('体卦取象：' + res.ti.tiNote);
+    lines.push('用卦取象：' + res.yong.yongNote);
+    lines.push('动爻提示：' + MEIHUA.POSITION_ADVICE[res.movingIdx]);
+
+    return [
+      { role: 'system', content: SYSTEM_PROMPT },
+      { role: 'user', content: lines.join('\n') }
+    ];
+  }
+
+  const FOLLOWUP_PROMPT = [
+    '现在是追问环节：用户已经读过你上面针对卦象的解读，又提出了新的问题。',
+    '请结合此前的梅花易数卦象（体用生克、本互变三卦、动爻）与解读直接回答这个追问，要求：',
+    '1. 第一句先直接回应追问，不要重复整篇解读；',
+    '2. 一般 150~350 字，分 2~3 个短段，用大白话；',
+    '3. 追问超出卦象能回答的范围时（比如具体日期、具体数字，或医疗、法律、投资等决定），如实说明卦象只作文化参考，给出务实的思路，提醒理性决策；',
+    '4. 不要使用 #、*、- 等 Markdown 符号。'
+  ].join('\n');
+
+  function buildFollowUpMessages(question, res, reading, turns, followUp) {
+    const first = buildMessages(question, res);
+    const msgs = [
+      { role: 'system', content: SYSTEM_PROMPT + '\n\n' + FOLLOWUP_PROMPT },
+      first[1],
+      { role: 'assistant', content: reading }
+    ];
+    (turns || []).forEach(function (t) {
+      msgs.push({ role: 'user', content: t.q });
+      if (t.a) msgs.push({ role: 'assistant', content: t.a });
+    });
+    msgs.push({ role: 'user', content: followUp });
+    return msgs;
+  }
+
+  function makeErr(message) {
+    const e = new Error(message);
+    e.name = 'AiError';
+    return e;
+  }
+
+  async function readErrorDetail(res) {
+    let detail = '';
+    try {
+      const txt = await res.text();
+      try {
+        const j = JSON.parse(txt);
+        detail = (j && j.error && (j.error.message || j.error.code || j.error.type)) || (j && (j.message || j.msg)) || '';
+      } catch (e2) {
+        detail = txt;
+      }
+    } catch (e3) {}
+    return detail;
+  }
+
+  function httpError(status, detail) {
+    let msg;
+    if (status === 401 || status === 403) msg = 'API Key 无效或没有权限（HTTP ' + status + '），请检查 Key 是否填对、对应模型是否已开通。';
+    else if (status === 402) msg = '服务商提示余额不足（HTTP 402）。';
+    else if (status === 404) msg = '接口地址或模型名不对（HTTP 404），请检查「接口地址」和「模型」。';
+    else if (status === 429) msg = '请求太频繁或额度受限（HTTP 429），稍等一会儿再试。';
+    else if (status >= 500) msg = '服务商暂时出错（HTTP ' + status + '），稍后再试。';
+    else msg = '请求失败（HTTP ' + status + '）。';
+    if (detail) msg += ' ' + String(detail).replace(/\s+/g, ' ').slice(0, 100);
+    return makeErr(msg);
+  }
+
+  async function streamChat(cfg, messages, onDelta, signal) {
+    const url = cfg.base.replace(/\/+$/, '') + '/chat/completions';
+    let res;
+    try {
+      res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + cfg.key
+        },
+        body: JSON.stringify({
+          model: cfg.model,
+          stream: true,
+          temperature: 0.7,
+          messages: messages
+        }),
+        signal: signal
+      });
+    } catch (e) {
+      if (e && e.name === 'AbortError') throw e;
+      throw makeErr('请求没发出去：可能是网络断了，或该服务不允许浏览器直连（CORS）。可换 DeepSeek、通义千问等再试，并检查接口地址是否填对。');
+    }
+
+    if (!res.ok) {
+      throw httpError(res.status, await readErrorDetail(res));
+    }
+
+    const ct = (res.headers.get('content-type') || '').toLowerCase();
+    if (ct.indexOf('text/event-stream') === -1 || !res.body || !res.body.getReader) {
+      const j = await res.json().catch(function () { return null; });
+      const text = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+      if (!text) throw makeErr('模型没有返回内容，请稍后重试或换一个模型。');
+      if (onDelta) onDelta(text, text);
+      return text;
+    }
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder('utf-8');
+    let buf = '';
+    let full = '';
+
+    function consume(line) {
+      const s = line.trim();
+      if (s.indexOf('data:') !== 0) return;
+      const payload = s.slice(5).trim();
+      if (!payload || payload === '[DONE]') return;
+      try {
+        const j = JSON.parse(payload);
+        const ch = j.choices && j.choices[0];
+        const delta = ch && ((ch.delta && ch.delta.content) || (ch.message && ch.message.content));
+        if (delta) {
+          full += delta;
+          if (onDelta) onDelta(delta, full);
+        }
+      } catch (e) {}
+    }
+
+    for (;;) {
+      const step = await reader.read();
+      if (step.done) break;
+      buf += decoder.decode(step.value, { stream: true });
+      let idx;
+      while ((idx = buf.indexOf('\n')) >= 0) {
+        consume(buf.slice(0, idx));
+        buf = buf.slice(idx + 1);
+      }
+    }
+    if (buf) consume(buf);
+
+    if (!full.trim()) throw makeErr('模型没有返回内容，请稍后重试或换一个模型。');
+    return full;
+  }
+
+  const NON_CHAT_RE = /(embed|whisper|tts|dall-?e|moderation|audio|transcribe|speech|image|realtime|search|rerank|davinci|babbage|curie|ada\b)/i;
+
+  async function listModels(creds, signal) {
+    const base = String((creds && creds.base) || '').trim().replace(/\/+$/, '');
+    const key = String((creds && creds.key) || '').trim();
+    let res;
+    try {
+      res = await fetch(base + '/models', {
+        method: 'GET',
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer ' + key
+        },
+        signal: signal
+      });
+    } catch (e) {
+      if (e && e.name === 'AbortError') throw e;
+      throw makeErr('请求没发出去：可能是网络断了，或该服务不允许浏览器直连（CORS）。可换 DeepSeek、通义千问等再试，并检查接口地址是否填对。');
+    }
+
+    if (!res.ok) {
+      const detail = await readErrorDetail(res);
+      let msg;
+      if (res.status === 401 || res.status === 403) msg = 'API Key 无效或没有权限（HTTP ' + res.status + '），请检查 Key 是否填对。';
+      else if (res.status === 404) msg = '这个接口地址获取不到模型列表（HTTP 404），可以检查地址，或直接手动输入模型名称。';
+      else if (res.status === 405) msg = '这个服务商不支持获取模型列表（HTTP 405），请直接手动输入模型名称。';
+      else if (res.status === 429) msg = '请求太频繁或额度受限（HTTP 429），稍等一会儿再试。';
+      else if (res.status >= 500) msg = '服务商暂时出错（HTTP ' + res.status + '），稍后再试。';
+      else msg = '获取模型列表失败（HTTP ' + res.status + '）。';
+      if (detail) msg += ' ' + String(detail).replace(/\s+/g, ' ').slice(0, 100);
+      throw makeErr(msg);
+    }
+
+    let json = null;
+    try {
+      json = await res.json();
+    } catch (e) {
+      throw makeErr('模型列表返回的内容看不懂，请检查接口地址，或直接手动输入模型名称。');
+    }
+
+    const raw = Array.isArray(json)
+      ? json
+      : json && Array.isArray(json.data)
+        ? json.data
+        : json && Array.isArray(json.models)
+          ? json.models
+          : json && json.data && Array.isArray(json.data.models)
+            ? json.data.models
+            : null;
+    if (!raw) throw makeErr('接口返回里没有模型列表，请检查接口地址，或直接手动输入模型名称。');
+
+    const seen = {};
+    const ids = [];
+    raw.forEach(function (m) {
+      const id = typeof m === 'string' ? m : m && (m.id || m.model || m.name);
+      const s = String(id || '').trim();
+      if (!s || seen[s]) return;
+      seen[s] = true;
+      ids.push(s);
+    });
+    if (!ids.length) throw makeErr('没有获取到可用模型，请检查接口地址是否正确，或直接手动输入模型名称。');
+
+    ids.sort(function (a, b) {
+      const ra = NON_CHAT_RE.test(a) ? 1 : 0;
+      const rb = NON_CHAT_RE.test(b) ? 1 : 0;
+      if (ra !== rb) return ra - rb;
+      const la = a.toLowerCase();
+      const lb = b.toLowerCase();
+      return la < lb ? -1 : la > lb ? 1 : 0;
+    });
+    return ids;
+  }
+
+  root.YI_AI = {
+    PRESETS: PRESETS,
+    getConfig: getConfig,
+    saveConfig: saveConfig,
+    clearConfig: clearConfig,
+    isReady: isReady,
+    buildMessages: buildMessages,
+    buildFollowUpMessages: buildFollowUpMessages,
+    streamChat: streamChat,
+    listModels: listModels
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+  <script>
+/* app.js */
+/* 梅花心易 · 交互逻辑 */
+(function () {
+  'use strict';
+
+  const $ = (id) => document.getElementById(id);
+  const M = window.MEIHUA;
+  const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const MIN_TIME = new Date(1900, 0, 31, 0, 0).getTime();
+  const MAX_TIME = new Date(2100, 11, 31, 23, 59).getTime();
+
+  function buzz(ms) {
+    if (navigator.vibrate) {
+      try { navigator.vibrate(ms); } catch (e) {}
+    }
+  }
+
+  const state = {
+    question: '',
+    method: 'time',
+    numMode: 'two',
+    cast: null,
+    result: null,
+    historyId: null
+  };
+
+  const HISTORY_KEY = 'meihua.history.v1';
+  const HISTORY_MAX = 30;
+  let historyList = [];
+  let toastTimer = null;
+  let timeAuto = true;
+
+  const STAGES = { ask: $('stage-ask'), result: $('stage-result') };
+  const STEP_IDX = { ask: 0, result: 2 };
+  const stepItems = Array.prototype.slice.call(document.querySelectorAll('.steps li'));
+
+  /* ── 主题（浅色 / 深色 / 跟随系统） ── */
+
+  const THEME_KEY = 'meihua.theme.v1';
+  const themeMedia = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  let themePref = 'light';
+
+  function readThemePref() {
+    try {
+      const v = window.localStorage.getItem(THEME_KEY);
+      if (v === 'light' || v === 'dark' || v === 'system') return v;
+    } catch (e) {}
+    return 'light';
+  }
+
+  function resolvedTheme(pref) {
+    if (pref === 'system') return themeMedia && themeMedia.matches ? 'dark' : 'light';
+    return pref === 'dark' ? 'dark' : 'light';
+  }
+
+  function nativePlugins() {
+    return (window.Capacitor && window.Capacitor.Plugins) || null;
+  }
+
+  function pluginCall(name, method, opts) {
+    const P = nativePlugins();
+    if (!P || !P[name] || typeof P[name][method] !== 'function') return;
+    try {
+      const r = P[name][method](opts);
+      if (r && typeof r.catch === 'function') r.catch(function () {});
+    } catch (e) {}
+  }
+
+  let nativeSdkInt = 99;
+
+  function syncStatusBar(resolved) {
+    const dark = resolved === 'dark';
+    // Android 5.x 不支持深色状态栏图标，浅色主题也改用深色状态栏，免得白图标看不清
+    const darkBar = dark || nativeSdkInt < 23;
+    pluginCall('StatusBar', 'setBackgroundColor', { color: darkBar ? '#14110e' : '#f4eee4' });
+    pluginCall('StatusBar', 'setStyle', { style: darkBar ? 'DARK' : 'LIGHT' });
+    pluginCall('SystemBars', 'setNavigationBar', { color: dark ? '#14110e' : '#f4eee4', light: !dark });
+  }
+
+  function applyTheme(pref, persist) {
+    themePref = pref === 'dark' || pref === 'system' ? pref : 'light';
+    const resolved = resolvedTheme(themePref);
+    document.documentElement.setAttribute('data-theme', resolved);
+    syncStatusBar(resolved);
+    document.querySelectorAll('[data-theme-choice]').forEach(function (b) {
+      const on = b.getAttribute('data-theme-choice') === themePref;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    if (persist) {
+      try {
+        window.localStorage.setItem(THEME_KEY, themePref);
+      } catch (e) {}
+    }
+  }
+
+  function showStage(name) {
+    Object.keys(STAGES).forEach((k) => STAGES[k].classList.toggle('is-active', k === name));
+    const idx = STEP_IDX[name];
+    stepItems.forEach(function (li, i) {
+      li.classList.toggle('is-on', i === idx);
+      li.classList.toggle('is-done', i < idx);
+    });
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    if (name === 'ask') refreshPreviews();
+  }
+
+  function toast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+  }
+
+  function pad2(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function formatTime(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  /* ── 起卦方式与预览 ── */
+
+  function clearMethodErr() {
+    $('method-err').textContent = '';
+  }
+
+  function updateGoState() {
+    const q = $('question').value.trim();
+    $('char-count').textContent = q.length + ' / 100';
+    $('btn-go').disabled = q.length === 0;
+  }
+
+  function syncTimeInputNow() {
+    const d = new Date();
+    $('time-input').value = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function setMethod(m) {
+    if (['time', 'numbers', 'chars'].indexOf(m) === -1) m = 'time';
+    state.method = m;
+    document.querySelectorAll('[data-method-choice]').forEach(function (b) {
+      const on = b.getAttribute('data-method-choice') === m;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    $('panel-time').hidden = m !== 'time';
+    $('panel-numbers').hidden = m !== 'numbers';
+    $('panel-chars').hidden = m !== 'chars';
+    clearMethodErr();
+    refreshPreviews();
+  }
+
+  function setNumMode(m) {
+    state.numMode = m === 'three' ? 'three' : 'two';
+    const three = state.numMode === 'three';
+    document.querySelectorAll('[data-num-mode]').forEach(function (b) {
+      const on = b.getAttribute('data-num-mode') === state.numMode;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    $('num-c-field').hidden = !three;
+    $('num-hint').textContent = three
+      ? '三数起卦：前两数取上下卦，第三数除 6 取动爻。'
+      : '两数起卦：前数取上卦、后数取下卦，两数之和除 6 取动爻。';
+    clearMethodErr();
+    refreshPreviews();
+  }
+
+  function readTimeInput() {
+    const v = $('time-input').value;
+    if (!v) return { error: '请选择起卦时刻，或点「此刻」。' };
+    const d = new Date(v);
+    if (isNaN(d.getTime())) return { error: '起卦时刻格式不对，请重新选择。' };
+    if (d.getTime() < MIN_TIME || d.getTime() > MAX_TIME) return { error: '起卦时刻请选在 1900–2100 年之间。' };
+    return { date: d };
+  }
+
+  function parseNum(id) {
+    const v = $(id).value.trim();
+    if (!/^\d+$/.test(v)) return null;
+    const n = Number(v);
+    if (!isFinite(n) || n < 1 || n > 99999999) return null;
+    return n;
+  }
+
+  function resultPreview(cast) {
+    const res = M.analyze(cast);
+    return '上卦 ' + res.upper.name + '（' + cast.upperNum + '）· 下卦 ' + res.lower.name + '（' + cast.lowerNum + '）· ' +
+      M.movingLabel(cast.movingNum) + ' → 本卦 ' + res.ben.name;
+  }
+
+  function setPreview(el, text, empty) {
+    el.textContent = text;
+    el.classList.toggle('is-empty', !!empty);
+  }
+
+  function refreshPreviews() {
+    const now = new Date();
+
+    const t = readTimeInput();
+    if (t.error) {
+      setPreview($('time-pv-main'), '等待选择起卦时刻', true);
+      setPreview($('time-pv-sub'), t.error, true);
+    } else {
+      const cast = M.castTime(t.date);
+      setPreview($('time-pv-main'), cast.headline + (cast.lateZi ? '（晚子时按次日论）' : ''), false);
+      setPreview($('time-pv-sub'), resultPreview(cast), false);
+    }
+
+    const a = parseNum('num-a');
+    const b = parseNum('num-b');
+    const three = state.numMode === 'three';
+    const c = three ? parseNum('num-c') : null;
+    const numPv = $('num-preview');
+    if (a == null || b == null || (three && c == null)) {
+      setPreview(numPv, three ? '填写三个正整数后，这里会显示卦象预览。' : '填写两个正整数后，这里会显示卦象预览。', true);
+    } else {
+      setPreview(numPv, resultPreview(M.castNumbers(a, b, c, now)), false);
+    }
+
+    const charsPv = $('chars-preview');
+    const raw = $('chars-input').value;
+    if (!M.cleanChars(raw).length) {
+      setPreview(charsPv, '输入字句后，这里会按字数与当前时辰显示卦象预览。', true);
+    } else {
+      const cast = M.castChars(raw, now);
+      setPreview(
+        charsPv,
+        '共 ' + cast.n + ' 字：上取 ' + cast.upperHalf + '、下取 ' + cast.lowerHalf + '，' + cast.hourBranch.name + '时 → ' + resultPreview(cast),
+        false
+      );
+    }
+  }
+
+  function buildCurrentCast() {
+    const now = new Date();
+    if (state.method === 'time') {
+      const t = readTimeInput();
+      if (t.error) return { error: t.error, focus: 'time-input' };
+      return { cast: M.castTime(t.date) };
+    }
+    if (state.method === 'numbers') {
+      const a = parseNum('num-a');
+      if (a == null) return { error: '请填写「上卦之数」：1 以上的整数。', focus: 'num-a' };
+      const b = parseNum('num-b');
+      if (b == null) return { error: '请填写「下卦之数」：1 以上的整数。', focus: 'num-b' };
+      let c = null;
+      if (state.numMode === 'three') {
+        c = parseNum('num-c');
+        if (c == null) return { error: '请填写「动爻之数」：1 以上的整数，或切回两数起卦。', focus: 'num-c' };
+      }
+      return { cast: M.castNumbers(a, b, c, now) };
+    }
+    const raw = $('chars-input').value;
+    if (!M.cleanChars(raw).length) return { error: '请先输入要起卦的字句（至少一个字）。', focus: 'chars-input' };
+    return { cast: M.castChars(raw, now) };
+  }
+
+  function doCast() {
+    const q = $('question').value.trim();
+    clearMethodErr();
+    if (!q) {
+      $('question').focus();
+      return;
+    }
+    const built = buildCurrentCast();
+    if (built.error) {
+      $('method-err').textContent = built.error;
+      if (built.focus) {
+        try { $(built.focus).focus(); } catch (e) {}
+      }
+      return;
+    }
+    const cast = built.cast;
+    if (!M.validCast(cast)) {
+      $('method-err').textContent = '起卦参数有误，请检查后重试。';
+      return;
+    }
+    buzz(10);
+
+    state.question = q;
+    state.cast = cast;
+    state.result = null;
+    state.historyId = null;
+
+    const rec = {
+      id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8),
+      q: q,
+      t: new Date().toISOString(),
+      cast: cast
+    };
+    state.historyId = rec.id;
+    historyList.unshift(rec);
+    if (historyList.length > HISTORY_MAX) historyList.length = HISTORY_MAX;
+    persistHistory();
+    refreshHistoryEntry();
+
+    renderResult();
+  }
+
+  /* ── 结果渲染 ── */
+
+  function castMetaLine(cast) {
+    const title = M.castTitle(cast);
+    if (cast.method === 'time') {
+      return title + ' · ' + String(cast.headline || '') + ' · ' + String(cast.detail || '');
+    }
+    const d = new Date(cast.at);
+    return String(cast.headline || title) + (isNaN(d.getTime()) ? '' : ' · 起卦于 ' + formatTime(d));
+  }
+
+  function triChip(role, tri, cls) {
+    const el = document.createElement('span');
+    el.className = 'tri-chip ' + cls;
+    el.appendChild(document.createTextNode(role + ' '));
+    const b = document.createElement('b');
+    b.textContent = tri.name;
+    el.appendChild(b);
+    const i = document.createElement('i');
+    i.textContent = '（' + tri.element + '）';
+    el.appendChild(i);
+    return el;
+  }
+
+  function renderStageCard(card, stage, movingIdx) {
+    card.textContent = '';
+    card.className = 'hex-card stage-' + stage.key;
+
+    const top = document.createElement('div');
+    top.className = 'hex-top';
+    const role = document.createElement('span');
+    role.className = 'hex-role';
+    role.textContent = stage.name + ' · ' + stage.role;
+    const rel = document.createElement('span');
+    rel.className = 'rel-tag tone-' + stage.rel.tone;
+    rel.textContent = stage.rel.label;
+    top.appendChild(role);
+    top.appendChild(rel);
+
+    const head = document.createElement('div');
+    head.className = 'hex-head';
+    const name = document.createElement('h3');
+    name.className = 'hex-name';
+    name.textContent = stage.hex.name;
+    const glyph = document.createElement('span');
+    glyph.className = 'hex-glyph';
+    glyph.setAttribute('aria-hidden', 'true');
+    glyph.textContent = String.fromCodePoint(0x4dc0 + stage.hex.n - 1);
+    head.appendChild(name);
+    head.appendChild(glyph);
+
+    const sub = document.createElement('p');
+    sub.className = 'hex-sub';
+    sub.textContent = '第 ' + stage.hex.n + ' 卦 · ' + stage.hex.u + '上' + stage.hex.l + '下';
+
+    const lines = document.createElement('div');
+    lines.className = 'hex-lines';
+    const bits = stage.bits;
+    const markText = stage.key === 'ben' ? '动' : stage.key === 'bian' ? '变' : '';
+    for (let i = 5; i >= 0; i--) {
+      const yang = bits[i] === '1';
+      const isMoving = stage.key !== 'hu' && i === movingIdx;
+      const row = document.createElement('div');
+      row.className = 'hline ' + (yang ? 'yang' : 'yin') + (isMoving ? ' moving' : '');
+
+      const tag = document.createElement('span');
+      tag.className = 'h-tag';
+      tag.textContent = M.lineTag(i, bits);
+
+      const bar = document.createElement('span');
+      bar.className = 'h-bar';
+      bar.appendChild(document.createElement('i'));
+      bar.appendChild(document.createElement('i'));
+
+      const mark = document.createElement('span');
+      mark.className = 'h-mark';
+      mark.textContent = isMoving ? markText : '';
+
+      row.appendChild(tag);
+      row.appendChild(bar);
+      row.appendChild(mark);
+      lines.appendChild(row);
+    }
+
+    const chips = document.createElement('div');
+    chips.className = 'hex-chips';
+    chips.appendChild(triChip('体', stage.ti, 'tri-ti'));
+    chips.appendChild(triChip('用', stage.yong, 'tri-yong'));
+
+    card.appendChild(top);
+    card.appendChild(head);
+    card.appendChild(sub);
+    card.appendChild(lines);
+    card.appendChild(chips);
+  }
+
+  function verdictTone(code) {
+    if (code === 'ji' || code === 'pianji') return 'good';
+    if (code === 'ping') return 'ok';
+    if (code === 'piannan') return 'warn';
+    return 'bad';
+  }
+
+  function renderVerdict(res) {
+    const box = $('verdict-box');
+    box.textContent = '';
+    box.className = 'verdict-box tone-' + verdictTone(res.verdict.code);
+
+    const seal = document.createElement('div');
+    seal.className = 'verdict-seal';
+    seal.textContent = res.verdict.label;
+
+    const body = document.createElement('div');
+    body.className = 'verdict-body';
+    const cap = document.createElement('p');
+    cap.className = 'verdict-cap';
+    cap.textContent = '综合评定';
+    const text = document.createElement('p');
+    text.className = 'verdict-text';
+    text.textContent = res.verdict.text;
+    const combo = document.createElement('p');
+    combo.className = 'verdict-combo';
+    combo.textContent = res.combo;
+    body.appendChild(cap);
+    body.appendChild(text);
+    body.appendChild(combo);
+
+    box.appendChild(seal);
+    box.appendChild(body);
+  }
+
+  function renderDuanRows(res) {
+    const wrap = $('duan-rows');
+    wrap.textContent = '';
+    res.stages.forEach(function (stage) {
+      const row = document.createElement('div');
+      row.className = 'duan-row';
+
+      const head = document.createElement('div');
+      head.className = 'duan-row-head';
+      const name = document.createElement('span');
+      name.className = 'duan-stage';
+      name.appendChild(document.createTextNode(stage.name));
+      const em = document.createElement('em');
+      em.textContent = stage.role;
+      name.appendChild(em);
+      const rel = document.createElement('span');
+      rel.className = 'rel-tag tone-' + stage.rel.tone;
+      rel.textContent = stage.rel.label;
+      head.appendChild(name);
+      head.appendChild(rel);
+
+      const pair = document.createElement('p');
+      pair.className = 'duan-pair';
+      [['体', stage.ti], ['用', stage.yong]].forEach(function (it, idx) {
+        if (idx) pair.appendChild(document.createTextNode(' · '));
+        pair.appendChild(document.createTextNode(it[0] + ' '));
+        const b = document.createElement('b');
+        b.textContent = it[1].name;
+        pair.appendChild(b);
+        const i = document.createElement('i');
+        i.textContent = '（' + it[1].element + '）';
+        pair.appendChild(i);
+      });
+
+      const desc = document.createElement('p');
+      desc.className = 'duan-desc';
+      desc.textContent = stage.rel.desc;
+
+      row.appendChild(head);
+      row.appendChild(pair);
+      row.appendChild(desc);
+      wrap.appendChild(row);
+    });
+  }
+
+  function renderSeason(res) {
+    const el = $('season-strip');
+    el.textContent = '';
+
+    const head = document.createElement('p');
+    head.className = 'season-head';
+    const cap = document.createElement('span');
+    cap.className = 'season-cap';
+    cap.textContent = '月令旺衰';
+    const chip = document.createElement('span');
+    chip.className = 'season-chip';
+    chip.textContent = res.season.state;
+    const txt = document.createElement('span');
+    txt.textContent = '农历' + res.season.label + ' · ' + res.season.lingText + ' · 体卦' + res.season.state;
+    head.appendChild(cap);
+    head.appendChild(chip);
+    head.appendChild(txt);
+
+    const desc = document.createElement('p');
+    desc.className = 'season-desc';
+    desc.textContent = res.season.desc;
+
+    el.appendChild(head);
+    el.appendChild(desc);
+  }
+
+  function renderPlain(res) {
+    const wrap = $('plain-list');
+    wrap.textContent = '';
+    res.reading.forEach(function (p) {
+      const el = document.createElement('p');
+      const strong = document.createElement('strong');
+      strong.textContent = p.label + '：';
+      el.appendChild(strong);
+      el.appendChild(document.createTextNode(p.text));
+      wrap.appendChild(el);
+    });
+  }
+
+  function renderQuotes(res) {
+    const list = $('quote-list');
+    list.textContent = '';
+    res.quotes.forEach(function (q) {
+      const main = q.tag === '动爻';
+      const bq = document.createElement('blockquote');
+      bq.className = 'quote' + (main ? ' is-main' : '');
+
+      const src = document.createElement('p');
+      src.className = 'q-src';
+      src.textContent = q.src;
+      if (main) {
+        const flag = document.createElement('span');
+        flag.className = 'q-flag';
+        flag.textContent = '重点';
+        src.appendChild(flag);
+      }
+
+      const txt = document.createElement('p');
+      txt.className = 'q-text';
+      txt.textContent = q.text;
+
+      bq.appendChild(src);
+      bq.appendChild(txt);
+      list.appendChild(bq);
+    });
+  }
+
+  function renderRecordSteps(cast) {
+    const list = $('record-list');
+    list.textContent = '';
+    const items = (cast.steps || []).map(function (s) {
+      return { k: String((s && s.k) || ''), v: String((s && s.v) || '') };
+    });
+    const at = new Date(cast.at);
+    if (!isNaN(at.getTime())) {
+      items.push({ k: '起卦于', v: cast.method === 'time' ? String(cast.detail || formatTime(at)) : formatTime(at) });
+    }
+    items.forEach(function (s) {
+      const li = document.createElement('li');
+      const k = document.createElement('span');
+      k.className = 'rec-k';
+      k.textContent = s.k;
+      const v = document.createElement('span');
+      v.className = 'rec-v';
+      v.textContent = s.v;
+      li.appendChild(k);
+      li.appendChild(v);
+      list.appendChild(li);
+    });
+  }
+
+  function renderResult() {
+    const res = M.analyze(state.cast);
+    state.result = res;
+
+    $('result-question').textContent = state.question;
+    $('result-meta').textContent = castMetaLine(state.cast);
+
+    const cards = { ben: $('ben-card'), hu: $('hu-card'), bian: $('bian-card') };
+    res.stages.forEach(function (stage) {
+      renderStageCard(cards[stage.key], stage, res.movingIdx);
+    });
+
+    renderVerdict(res);
+    renderDuanRows(res);
+    renderSeason(res);
+    renderPlain(res);
+    renderQuotes(res);
+    renderRecordSteps(state.cast);
+
+    showStage('result');
+    resetAiPanel();
+    try {
+      $('btn-copy').focus({ preventScroll: true });
+    } catch (e) {}
+  }
+
+  /* ── AI 深度解读与追问 ── */
+
+  const AI = window.YI_AI;
+  const settingsDialog = $('settings-dialog');
+  const aiFormEl = $('ai-form');
+  const aiState = {
+    controller: null,
+    running: false,
+    kind: null, // 'initial' | 'follow' | null
+    text: '',
+    done: false,
+    label: '',
+    turns: [], // [{ q, a, status, note, _aEl }]
+    prev: null // 重新生成前暂存的旧解读，新内容毫无产出时用于恢复
+  };
+
+  function aiCfg() {
+    return AI.getConfig();
+  }
+
+  function aiProviderLabel(cfg) {
+    const p = AI.PRESETS[cfg.provider];
+    return (p ? p.name : '自定义') + ' · ' + cfg.model;
+  }
+
+  function setAiError(msg) {
+    $('ai-error').textContent = msg || '';
+  }
+
+  function cleanAiText(t) {
+    return String(t || '')
+      .replace(/\*\*/g, '')
+      .replace(/\r\n/g, '\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .replace(/^\s+/, '');
+  }
+
+  function aiReadingText() {
+    return cleanAiText(aiState.text).trim();
+  }
+
+  function aiLabelNow() {
+    const cfg = aiCfg();
+    return aiState.label || (cfg ? aiProviderLabel(cfg) : '');
+  }
+
+  function aiFootnote(label) {
+    return '以上解读由 ' + label + ' 生成，仅供文化体验与娱乐参考。';
+  }
+
+  function restorePrevAi() {
+    const prev = aiState.prev;
+    aiState.prev = null;
+    if (!prev || !prev.text) return false;
+    aiState.text = prev.text;
+    aiState.done = prev.done;
+    aiState.label = prev.label;
+    aiState.turns = prev.turns;
+    const textEl = $('ai-text');
+    textEl.textContent = cleanAiText(prev.text).trim();
+    textEl.classList.remove('is-streaming');
+    $('ai-output').hidden = false;
+    const label = prev.label || (aiCfg() ? aiProviderLabel(aiCfg()) : 'AI');
+    $('ai-footnote').textContent = aiFootnote(label);
+    renderThread();
+    return true;
+  }
+
+  function renderThread() {
+    const thread = $('ai-thread');
+    thread.textContent = '';
+    aiState.turns.forEach(function (t) {
+      const wrap = document.createElement('div');
+      wrap.className = 'ai-turn';
+
+      const q = document.createElement('p');
+      q.className = 'ai-q';
+      const tag = document.createElement('span');
+      tag.className = 'ai-q-tag';
+      tag.textContent = '追问';
+      q.appendChild(tag);
+      q.appendChild(document.createTextNode(t.q));
+
+      const a = document.createElement('div');
+      a.className = 'ai-text ai-turn-a';
+      a.textContent = cleanAiText(t.a || '');
+      if (t.status === 'streaming') a.classList.add('is-streaming');
+      t._aEl = a;
+
+      wrap.appendChild(q);
+      wrap.appendChild(a);
+      if (t.note) {
+        const note = document.createElement('p');
+        note.className = 'ai-turn-note';
+        note.textContent = t.note;
+        wrap.appendChild(note);
+      }
+      thread.appendChild(wrap);
+    });
+    thread.hidden = aiState.turns.length === 0;
+  }
+
+  function syncFollowControls() {
+    const following = aiState.kind === 'follow' && aiState.running;
+    $('btn-ai-follow').textContent = following ? '停止' : '追问';
+    $('ai-follow-input').disabled = following;
+    $('btn-ai-run').disabled = following;
+  }
+
+  function refreshFollowUi() {
+    const ready = AI.isReady(aiCfg());
+    const hasReading = !!aiReadingText();
+    const initialRunning = aiState.kind === 'initial' && aiState.running;
+    const show = !!state.result && ready && hasReading && !initialRunning;
+    $('ai-follow-form').hidden = !show;
+    if (!show) $('ai-follow-err').textContent = '';
+    $('ai-thread').hidden = aiState.turns.length === 0;
+    syncFollowControls();
+  }
+
+  function refreshAiIdle() {
+    const cfg = aiCfg();
+    const ready = AI.isReady(cfg);
+    const hint = $('ai-hint');
+    const btn = $('btn-ai-run');
+    const hasReading = !!aiReadingText();
+    btn.disabled = false;
+    btn.classList.remove('btn-ghost', 'btn-accent');
+    if (ready) {
+      btn.classList.add('btn-accent');
+      if (hasReading) {
+        hint.textContent = '已配置 ' + aiProviderLabel(cfg) + '。还想追问，可以在下方接着问；也可以重新生成整段解读。';
+        btn.textContent = '重新生成解读';
+      } else {
+        hint.textContent = '已配置 ' + aiProviderLabel(cfg) + '。点一下，AI 会结合你问的具体问题来解这一卦；不想用也没关系，上面的默认解读不受影响。';
+        btn.textContent = '让 AI 解读我的问题';
+      }
+    } else {
+      btn.classList.add('btn-ghost');
+      btn.textContent = '配置 AI';
+      hint.textContent = '还没配置 AI 大模型。点下方按钮或右上角设置，填入你自己的 API Key，AI 会结合所问、卦象和经文来解读；不配置也不影响上面的默认解读。';
+    }
+    refreshFollowUi();
+  }
+
+  function resetAiPanel() {
+    if (aiState.controller) {
+      try { aiState.controller.abort(); } catch (e) {}
+    }
+    aiState.controller = null;
+    aiState.running = false;
+    aiState.kind = null;
+    aiState.text = '';
+    aiState.done = false;
+    aiState.label = '';
+    aiState.turns = [];
+    aiState.prev = null;
+    const textEl = $('ai-text');
+    textEl.textContent = '';
+    textEl.classList.remove('is-streaming');
+    $('ai-output').hidden = true;
+    $('ai-footnote').textContent = '';
+    $('ai-follow-err').textContent = '';
+    const input = $('ai-follow-input');
+    input.value = '';
+    input.disabled = false;
+    input.style.height = '';
+    renderThread();
+    setAiError('');
+    refreshAiIdle();
+  }
+
+  /* ── 设置面板 ── */
+
+  function refreshSettingsUi() {
+    const cfg = aiCfg();
+    const desc = $('settings-ai-desc');
+    if (AI.isReady(cfg)) {
+      desc.textContent = '已配置 ' + aiProviderLabel(cfg);
+      desc.classList.add('is-on');
+    } else {
+      desc.textContent = '未配置 · 使用默认解读';
+      desc.classList.remove('is-on');
+    }
+  }
+
+  function fillAiForm() {
+    const cfg = aiCfg();
+    const provider = cfg && AI.PRESETS[cfg.provider] ? cfg.provider : 'deepseek';
+    const preset = AI.PRESETS[provider];
+    $('ai-provider').value = provider;
+    $('ai-key').value = cfg ? cfg.key : '';
+    $('ai-base').value = (cfg && cfg.base) || preset.base;
+    $('ai-model').value = (cfg && cfg.model) || preset.model;
+    $('ai-form-err').textContent = '';
+  }
+
+  function showSettingsView(view) {
+    const showAi = view === 'ai';
+    if (!showAi) cancelModelScan();
+    $('settings-main').hidden = showAi;
+    aiFormEl.hidden = !showAi;
+    $('settings-title').textContent = showAi ? 'AI 大模型' : '设置';
+    $('settings-back').hidden = !showAi;
+    refreshSettingsUi();
+    if (showAi) fillAiForm();
+  }
+
+  function openSettings(view) {
+    const showAi = view === 'ai';
+    showSettingsView(showAi ? 'ai' : 'main');
+    if (typeof settingsDialog.showModal === 'function') {
+      if (!settingsDialog.open) settingsDialog.showModal();
+    } else {
+      settingsDialog.setAttribute('open', '');
+    }
+    if (showAi) setTimeout(function () { $('ai-key').focus(); }, 40);
+  }
+
+  function closeSettings() {
+    cancelModelScan();
+    if (modelDialog.open) closeModelDialog();
+    if (typeof settingsDialog.close === 'function') settingsDialog.close();
+    else settingsDialog.removeAttribute('open');
+  }
+
+  /* ── 模型列表扫描 ── */
+
+  const modelDialog = $('model-dialog');
+  const modelScan = { controller: null, loading: false, items: [] };
+
+  function setScanLoading(on) {
+    modelScan.loading = on;
+    const btn = $('btn-ai-models');
+    btn.disabled = on;
+    btn.classList.toggle('is-loading', on);
+    btn.setAttribute('aria-busy', on ? 'true' : 'false');
+    $('ai-scan-text').textContent = on ? '扫描中…' : '刷新模型';
+  }
+
+  function cancelModelScan() {
+    if (modelScan.controller) {
+      const c = modelScan.controller;
+      modelScan.controller = null;
+      try { c.abort(); } catch (e) {}
+    }
+    if (modelScan.loading) setScanLoading(false);
+  }
+
+  function renderModelList() {
+    const list = $('model-list');
+    const emptyEl = $('model-empty');
+    const q = $('model-search').value.trim().toLowerCase();
+    const cur = $('ai-model').value.trim();
+    const items = modelScan.items.filter(function (id) {
+      return !q || id.toLowerCase().indexOf(q) !== -1;
+    });
+    list.textContent = '';
+    items.forEach(function (id) {
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'model-opt';
+      btn.setAttribute('data-model', id);
+      if (id === cur) btn.classList.add('is-on');
+      const name = document.createElement('span');
+      name.className = 'mo-name';
+      name.textContent = id;
+      btn.appendChild(name);
+      if (id === cur) {
+        const tag = document.createElement('span');
+        tag.className = 'mo-tag';
+        tag.textContent = '当前';
+        btn.appendChild(tag);
+      }
+      btn.addEventListener('click', function () { chooseModel(id); });
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+    const has = items.length > 0;
+    list.hidden = !has;
+    emptyEl.hidden = has;
+  }
+
+  function openModelDialog(ids, meta) {
+    modelScan.items = ids;
+    $('model-search').value = '';
+    $('model-note').textContent = '已获取 ' + ids.length + ' 个可用模型' + (meta ? '（' + meta + '）' : '') + '，点选即填入「模型」栏，也可随时手动修改。';
+    renderModelList();
+    if (typeof modelDialog.showModal === 'function') {
+      if (!modelDialog.open) modelDialog.showModal();
+    } else {
+      modelDialog.setAttribute('open', '');
+    }
+    const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (!coarse) $('model-search').focus();
+  }
+
+  function closeModelDialog() {
+    if (typeof modelDialog.close === 'function') modelDialog.close();
+    else modelDialog.removeAttribute('open');
+  }
+
+  function chooseModel(id) {
+    $('ai-model').value = id;
+    $('ai-form-err').textContent = '';
+    closeModelDialog();
+    try { $('ai-model').focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  async function scanModels() {
+    if (modelScan.loading) return;
+    const key = $('ai-key').value.trim();
+    const base = $('ai-base').value.trim();
+    const errEl = $('ai-form-err');
+    errEl.textContent = '';
+    if (!key) {
+      errEl.textContent = '请先填写 API Key，再扫描可用模型。';
+      $('ai-key').focus();
+      return;
+    }
+    if (!/^https?:\/\//i.test(base)) {
+      errEl.textContent = '接口地址需要以 http:// 或 https:// 开头，例如 https://api.deepseek.com/v1';
+      $('ai-base').focus();
+      return;
+    }
+    const provider = $('ai-provider').value;
+    const preset = AI.PRESETS[provider];
+    const meta = (preset && provider !== 'custom' ? preset.name + ' · ' : '') + base.replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    modelScan.controller = controller;
+    setScanLoading(true);
+    try {
+      const ids = await AI.listModels({ key: key, base: base }, controller ? controller.signal : undefined);
+      if (modelScan.controller !== controller) return;
+      modelScan.controller = null;
+      setScanLoading(false);
+      openModelDialog(ids, meta);
+    } catch (e) {
+      if (modelScan.controller !== controller) return;
+      modelScan.controller = null;
+      setScanLoading(false);
+      errEl.textContent = (e && e.message) || '扫描模型失败，请稍后再试，或直接手动输入模型名称。';
+    }
+  }
+
+  function stopAi() {
+    if (aiState.kind !== 'initial' || !aiState.running) return;
+    const controller = aiState.controller;
+    aiState.controller = null;
+    aiState.running = false;
+    aiState.kind = null;
+    if (controller) {
+      try { controller.abort(); } catch (e) {}
+    }
+
+    const textEl = $('ai-text');
+    textEl.classList.remove('is-streaming');
+    if (aiReadingText()) {
+      aiState.prev = null;
+      $('ai-footnote').textContent = '已停止生成，以上是已经写出的部分，仅供参考。';
+      refreshAiIdle();
+      syncHistoryAi();
+    } else if (restorePrevAi()) {
+      refreshAiIdle();
+    } else {
+      $('ai-output').hidden = true;
+      $('ai-footnote').textContent = '';
+      refreshAiIdle();
+    }
+  }
+
+  function autoGrowFollow() {
+    const ta = $('ai-follow-input');
+    ta.style.height = 'auto';
+    ta.style.height = Math.max(42, Math.min(ta.scrollHeight, 108)) + 'px';
+  }
+
+  function stopFollow() {
+    if (aiState.kind !== 'follow' || !aiState.running) return;
+    const controller = aiState.controller;
+    aiState.controller = null;
+    aiState.running = false;
+    aiState.kind = null;
+    if (controller) {
+      try { controller.abort(); } catch (e) {}
+    }
+
+    const turn = aiState.turns[aiState.turns.length - 1];
+    if (turn && turn.status === 'streaming') {
+      const partial = cleanAiText(turn.a).trim();
+      if (partial) {
+        turn.a = partial;
+        turn.status = 'stopped';
+        turn.note = '已停止生成，以上是已经写出的部分，仅供参考。';
+      } else {
+        aiState.turns.pop();
+        const input = $('ai-follow-input');
+        if (!input.value.trim()) {
+          input.value = turn.q;
+          autoGrowFollow();
+        }
+      }
+    }
+    renderThread();
+    refreshFollowUi();
+    syncHistoryAi();
+  }
+
+  function askFollowUp() {
+    if (aiState.running) return;
+    if (!state.result) return;
+    const input = $('ai-follow-input');
+    const q = input.value.trim();
+    if (!q) {
+      input.focus();
+      return;
+    }
+    const cfg = aiCfg();
+    if (!AI.isReady(cfg)) {
+      refreshAiIdle();
+      openSettings('ai');
+      return;
+    }
+    const reading = aiReadingText();
+    if (!reading) return;
+
+    const prior = aiState.turns
+      .filter(function (t) { return t.a && t.a.trim(); })
+      .map(function (t) { return { q: t.q, a: cleanAiText(t.a).trim() }; });
+    const messages = AI.buildFollowUpMessages(state.question, state.result, reading, prior, q);
+
+    if (aiState.controller) {
+      try { aiState.controller.abort(); } catch (e) {}
+    }
+    const controller = new AbortController();
+    aiState.controller = controller;
+    aiState.running = true;
+    aiState.kind = 'follow';
+    aiState.label = aiProviderLabel(cfg);
+    aiState.prev = null;
+    $('ai-follow-err').textContent = '';
+    setAiError('');
+
+    const turn = { q: q, a: '', status: 'streaming', note: '', _aEl: null };
+    aiState.turns.push(turn);
+    renderThread();
+    $('ai-thread').hidden = false;
+    input.value = '';
+    input.style.height = '';
+    refreshFollowUi();
+
+    AI.streamChat(cfg, messages, function (_delta, all) {
+      if (aiState.controller !== controller) return;
+      turn.a = all;
+      if (turn._aEl) turn._aEl.textContent = cleanAiText(all);
+    }, controller.signal).then(function (full) {
+      if (aiState.controller !== controller) return;
+      aiState.controller = null;
+      aiState.running = false;
+      aiState.kind = null;
+      turn.a = cleanAiText(full).trim();
+      turn.status = 'done';
+      renderThread();
+      refreshFollowUi();
+      syncHistoryAi();
+    }).catch(function (err) {
+      if (err && err.name === 'AbortError') return;
+      if (aiState.controller !== controller) return;
+      aiState.controller = null;
+      aiState.running = false;
+      aiState.kind = null;
+      const partial = cleanAiText(turn.a).trim();
+      if (partial) {
+        turn.a = partial;
+        turn.status = 'stopped';
+        turn.note = '生成中断，以上是已经写出的部分。';
+      } else {
+        aiState.turns.pop();
+        input.value = q;
+        autoGrowFollow();
+      }
+      renderThread();
+      $('ai-follow-err').textContent = (err && err.message) || '追问失败，请稍后再试。';
+      refreshFollowUi();
+      syncHistoryAi();
+      if (!partial) input.focus();
+    });
+  }
+
+  function runAi() {
+    if (aiState.running) {
+      if (aiState.kind === 'initial') stopAi();
+      return;
+    }
+    if (!AI.isReady(aiCfg())) {
+      openSettings('ai');
+      return;
+    }
+    if (!state.result) return;
+
+    const cfg = aiCfg();
+    const btn = $('btn-ai-run');
+    const textEl = $('ai-text');
+    if (aiState.controller) {
+      try { aiState.controller.abort(); } catch (e) {}
+    }
+    const hadText = !!aiReadingText();
+    aiState.prev = hadText ? {
+      text: aiState.text,
+      done: aiState.done,
+      label: aiState.label,
+      turns: aiState.turns.map(function (t) {
+        return { q: t.q, a: t.a, status: 'done', note: '', _aEl: null };
+      })
+    } : null;
+    const controller = new AbortController();
+    aiState.controller = controller;
+    aiState.running = true;
+    aiState.kind = 'initial';
+    aiState.text = '';
+    aiState.done = false;
+    aiState.label = aiProviderLabel(cfg);
+    aiState.turns = [];
+    renderThread();
+    $('ai-follow-input').value = '';
+    $('ai-follow-input').style.height = '';
+    setAiError('');
+    $('ai-follow-err').textContent = '';
+    $('ai-output').hidden = false;
+    $('ai-footnote').textContent = '';
+    textEl.textContent = '';
+    textEl.classList.add('is-streaming');
+    btn.disabled = false;
+    btn.textContent = '停止生成';
+    refreshFollowUi();
+
+    AI.streamChat(cfg, AI.buildMessages(state.question, state.result), function (_delta, all) {
+      if (aiState.controller !== controller) return;
+      aiState.text = all;
+      textEl.textContent = cleanAiText(all);
+    }, controller.signal).then(function (full) {
+      if (aiState.controller !== controller) return;
+      aiState.controller = null;
+      aiState.running = false;
+      aiState.kind = null;
+      aiState.prev = null;
+      aiState.text = cleanAiText(full).trim();
+      aiState.done = true;
+      textEl.textContent = aiState.text;
+      textEl.classList.remove('is-streaming');
+      $('ai-footnote').textContent = aiFootnote(aiState.label);
+      refreshAiIdle();
+      syncHistoryAi();
+    }).catch(function (err) {
+      if (err && err.name === 'AbortError') return;
+      if (aiState.controller !== controller) return;
+      aiState.controller = null;
+      aiState.running = false;
+      aiState.kind = null;
+      textEl.classList.remove('is-streaming');
+      if (aiReadingText()) {
+        aiState.prev = null;
+        syncHistoryAi();
+        refreshAiIdle();
+      } else {
+        const restored = restorePrevAi();
+        refreshAiIdle();
+        if (!restored) btn.textContent = '重试';
+      }
+      setAiError((err && err.message) || '解读失败，请稍后再试。');
+    });
+  }
+
+  function restoreAiFromRecord(rec) {
+    const ai = rec.ai;
+    if (!ai || !ai.text) return;
+    aiState.prev = null;
+    aiState.text = cleanAiText(ai.text).trim();
+    aiState.done = true;
+    aiState.label = ai.label || '';
+    aiState.turns = (ai.turns || [])
+      .filter(function (t) { return t && t.q && t.a; })
+      .map(function (t) {
+        return { q: String(t.q), a: cleanAiText(t.a).trim(), status: 'done', note: '', _aEl: null };
+      });
+    const textEl = $('ai-text');
+    textEl.textContent = aiState.text;
+    textEl.classList.remove('is-streaming');
+    $('ai-output').hidden = false;
+    const label = aiState.label || (aiCfg() ? aiProviderLabel(aiCfg()) : 'AI');
+    $('ai-footnote').textContent = aiFootnote(label);
+    renderThread();
+    refreshAiIdle();
+  }
+
+  /* ── 历史卦例 ── */
+
+  const historyDialog = $('history-dialog');
+
+  function validHistoryRecord(r) {
+    if (!r || typeof r !== 'object') return false;
+    if (typeof r.q !== 'string' || !r.q) return false;
+    if (!r.id || !r.t) return false;
+    return M.validCast(r.cast);
+  }
+
+  function loadHistory() {
+    historyList = [];
+    try {
+      const raw = window.localStorage.getItem(HISTORY_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(arr)) historyList = arr.filter(validHistoryRecord).slice(0, HISTORY_MAX);
+    } catch (e) {
+      historyList = [];
+    }
+    refreshHistoryEntry();
+  }
+
+  function persistHistory() {
+    try {
+      window.localStorage.setItem(HISTORY_KEY, JSON.stringify(historyList));
+    } catch (e) {
+      historyList = historyList.slice(0, 10);
+      try {
+        window.localStorage.setItem(HISTORY_KEY, JSON.stringify(historyList));
+      } catch (e2) {}
+    }
+  }
+
+  function refreshHistoryEntry() {
+    $('btn-history').hidden = historyList.length === 0;
+    $('history-count').textContent = historyList.length ? String(historyList.length) : '';
+  }
+
+  function currentHistoryRecord() {
+    if (!state.historyId) return null;
+    for (let i = 0; i < historyList.length; i++) {
+      if (historyList[i].id === state.historyId) return historyList[i];
+    }
+    return null;
+  }
+
+  function syncHistoryAi() {
+    const rec = currentHistoryRecord();
+    if (!rec) return;
+    const text = aiReadingText();
+    const turns = aiState.turns
+      .filter(function (t) { return t.q && t.a && t.a.trim(); })
+      .map(function (t) { return { q: t.q, a: cleanAiText(t.a).trim() }; });
+    if (!text && !turns.length) {
+      if (rec.ai) {
+        delete rec.ai;
+        persistHistory();
+      }
+      return;
+    }
+    rec.ai = { text: text, label: aiLabelNow(), turns: turns };
+    persistHistory();
+  }
+
+  function historyHexName(rec) {
+    try {
+      const res = M.analyze(rec.cast);
+      return res.ben.name + ' 之 ' + res.bian.name + ' · ' + res.verdict.label;
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function renderHistoryList() {
+    const list = $('history-list');
+    list.textContent = '';
+    $('history-title').textContent = historyList.length ? '历史卦例 · ' + historyList.length : '历史卦例';
+    $('history-empty').hidden = historyList.length > 0;
+    list.hidden = historyList.length === 0;
+
+    historyList.forEach(function (rec) {
+      const li = document.createElement('li');
+      li.className = 'history-item';
+
+      const open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'history-open';
+      open.addEventListener('click', function () { openHistoryRecord(rec.id); });
+
+      const q = document.createElement('p');
+      q.className = 'hi-q';
+      q.textContent = rec.q;
+
+      const meta = document.createElement('p');
+      meta.className = 'hi-meta';
+      const hex = document.createElement('span');
+      hex.className = 'hi-hex';
+      hex.textContent = historyHexName(rec);
+      meta.appendChild(hex);
+      const d = new Date(rec.t);
+      if (!isNaN(d.getTime())) {
+        const time = document.createElement('span');
+        time.textContent = formatTime(d);
+        meta.appendChild(time);
+      }
+
+      const tags = document.createElement('p');
+      tags.className = 'hi-meta';
+      const mtag = document.createElement('span');
+      mtag.className = 'hi-tag';
+      mtag.textContent = M.METHOD_NAMES[rec.cast.method] || '起卦';
+      tags.appendChild(mtag);
+      if (rec.ai && rec.ai.text) {
+        const atag = document.createElement('span');
+        atag.className = 'hi-tag hi-tag-ai';
+        const n = rec.ai.turns && rec.ai.turns.length ? ' · 追问 ' + rec.ai.turns.length : '';
+        atag.textContent = '含 AI 解读' + n;
+        tags.appendChild(atag);
+      }
+
+      open.appendChild(q);
+      open.appendChild(meta);
+      open.appendChild(tags);
+
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'history-del';
+      del.title = '删除';
+      del.setAttribute('aria-label', '删除这条卦例');
+      del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"></path><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>';
+      del.addEventListener('click', function () { deleteHistoryRecord(rec.id); });
+
+      li.appendChild(open);
+      li.appendChild(del);
+      list.appendChild(li);
+    });
+  }
+
+  function openHistory() {
+    renderHistoryList();
+    if (typeof historyDialog.showModal === 'function') {
+      if (!historyDialog.open) historyDialog.showModal();
+    } else {
+      historyDialog.setAttribute('open', '');
+    }
+  }
+
+  function closeHistory() {
+    if (typeof historyDialog.close === 'function') historyDialog.close();
+    else historyDialog.removeAttribute('open');
+  }
+
+  function deleteHistoryRecord(id) {
+    const before = historyList.length;
+    historyList = historyList.filter(function (r) { return r.id !== id; });
+    if (historyList.length === before) return;
+    if (state.historyId === id) state.historyId = null;
+    persistHistory();
+    renderHistoryList();
+    refreshHistoryEntry();
+  }
+
+  function openHistoryRecord(id) {
+    let rec = null;
+    for (let i = 0; i < historyList.length; i++) {
+      if (historyList[i].id === id) {
+        rec = historyList[i];
+        break;
+      }
+    }
+    if (!rec) return;
+    closeHistory();
+
+    state.question = rec.q;
+    state.cast = rec.cast;
+    state.historyId = rec.id;
+    state.result = null;
+
+    $('question').value = rec.q;
+    updateGoState();
+
+    renderResult();
+    restoreAiFromRecord(rec);
+  }
+
+  /* ── 复制与分享 ── */
+
+  function recordText() {
+    const res = state.result;
+    const cast = res.cast;
+    const lines = [];
+    lines.push('【梅花心易】' + M.castTitle(cast));
+    lines.push('所问：' + state.question);
+    lines.push('起卦：' + castMetaLine(cast));
+    lines.push('');
+    lines.push('起卦推演：');
+    (cast.steps || []).forEach(function (s, i) {
+      lines.push(i + 1 + '. ' + s.k + '：' + s.v);
+    });
+    lines.push('');
+    lines.push('本卦：' + res.ben.name + '（第' + res.ben.n + '卦 · ' + res.ben.u + '上' + res.ben.l + '下）');
+    lines.push('卦辞：' + res.ben.jud);
+    lines.push('大象：' + res.ben.xiang);
+    lines.push('互卦：' + res.hu.name + '（第' + res.hu.n + '卦 · ' + res.hu.u + '上' + res.hu.l + '下）');
+    lines.push('卦辞：' + res.hu.jud);
+    lines.push('变卦：' + res.bian.name + '（第' + res.bian.n + '卦 · ' + res.bian.u + '上' + res.bian.l + '下）');
+    lines.push('卦辞：' + res.bian.jud);
+    lines.push('动爻：' + res.movingName + '（' + res.ben.name + ' · ' + res.movingTag + '）');
+    lines.push('');
+    lines.push('体用断卦：');
+    lines.push('· 本卦：体 ' + res.ti.name + '（' + res.ti.element + '）· 用 ' + res.yong.name + '（' + res.yong.element + '）→ ' + res.benRel.label);
+    lines.push('· 互卦：体 ' + res.huTi.name + '（' + res.huTi.element + '）· 用 ' + res.huYong.name + '（' + res.huYong.element + '）→ ' + res.huRel.label);
+    lines.push('· 变卦：体 ' + res.ti.name + '（' + res.ti.element + '）· 用 ' + res.bianYong.name + '（' + res.bianYong.element + '）→ ' + res.bianRel.label);
+    lines.push('· 月令：' + res.season.label + ' · ' + res.season.lingText + ' · 体卦' + res.season.state);
+    lines.push('· 评定：' + res.verdict.label + '。' + res.verdict.text + res.combo);
+    lines.push('');
+    lines.push('白话解读：');
+    res.reading.forEach(function (p) { lines.push('· ' + p.label + '：' + p.text); });
+    lines.push('');
+    lines.push('经典原文：');
+    res.quotes.forEach(function (q) { lines.push('· ' + q.src + '：' + q.text + (q.tag === '动爻' ? '（重点）' : '')); });
+    const aiText = aiReadingText();
+    const aiTurns = aiState.turns
+      .map(function (t) { return { q: t.q, a: cleanAiText(t.a).trim() }; })
+      .filter(function (t) { return t.q && t.a; });
+    if (aiText || aiTurns.length) {
+      const label = aiLabelNow();
+      lines.push('');
+      lines.push('AI 解读' + (label ? '（' + label + '）' : '') + '：');
+      if (aiText) lines.push(aiText);
+      aiTurns.forEach(function (t) {
+        lines.push('');
+        lines.push('追问：' + t.q);
+        lines.push('答：' + t.a);
+      });
+    }
+    lines.push('');
+    lines.push('—— 梅花心易 · 仅供传统文化体验与娱乐参考');
+    return lines.join('\n');
+  }
+
+  function copyRecord() {
+    if (!state.result) return;
+    const text = recordText();
+
+    function fallback() {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      ta.remove();
+      toast(ok ? '卦例已复制' : '复制失败，请手动选择文本');
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('卦例已复制');
+      }).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function shareRecord() {
+    if (!state.result) return;
+    const res = state.result;
+    const title = '梅花心易 · ' + res.ben.name + (res.ben.n !== res.bian.n ? ' 之 ' + res.bian.name : '');
+    const text = recordText();
+    const P = nativePlugins();
+    if (P && P.Share && typeof P.Share.share === 'function') {
+      P.Share.share({ title: title, text: text, dialogTitle: '分享卦例' }).catch(function (err) {
+        if (err && /cancel/i.test(String(err.message || err))) return;
+        copyRecord();
+      });
+      return;
+    }
+    if (!navigator.share) {
+      copyRecord();
+      return;
+    }
+    navigator.share({ title: title, text: text }).catch(function (err) {
+      if (err && err.name === 'AbortError') return;
+      copyRecord();
+    });
+  }
+
+  function resetAll() {
+    state.question = '';
+    state.cast = null;
+    state.result = null;
+    state.historyId = null;
+    $('question').value = '';
+    $('num-a').value = '';
+    $('num-b').value = '';
+    $('num-c').value = '';
+    $('chars-input').value = '';
+    clearMethodErr();
+    timeAuto = true;
+    syncTimeInputNow();
+    updateGoState();
+    resetAiPanel();
+    showStage('ask');
+    refreshPreviews();
+    setTimeout(function () { $('question').focus(); }, 80);
+  }
+
+  /* ── 事件绑定 ── */
+
+  function onTimeEdit() {
+    timeAuto = false;
+    clearMethodErr();
+    refreshPreviews();
+  }
+
+  function onFieldEnter(e) {
+    if (e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault();
+      doCast();
+    }
+  }
+
+  $('question').addEventListener('input', updateGoState);
+
+  $('question').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      doCast();
+    }
+  });
+
+  $('btn-go').addEventListener('click', doCast);
+
+  document.querySelectorAll('[data-method-choice]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setMethod(btn.getAttribute('data-method-choice'));
+    });
+  });
+
+  document.querySelectorAll('[data-num-mode]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setNumMode(btn.getAttribute('data-num-mode'));
+    });
+  });
+
+  $('time-input').addEventListener('input', onTimeEdit);
+  $('time-input').addEventListener('change', onTimeEdit);
+
+  $('btn-now').addEventListener('click', function () {
+    timeAuto = true;
+    syncTimeInputNow();
+    clearMethodErr();
+    refreshPreviews();
+  });
+
+  ['num-a', 'num-b', 'num-c'].forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      clearMethodErr();
+      refreshPreviews();
+    });
+    $(id).addEventListener('keydown', onFieldEnter);
+  });
+
+  $('btn-rand-num').addEventListener('click', function () {
+    const r = function () { return String(Math.floor(Math.random() * 99) + 1); };
+    $('num-a').value = r();
+    $('num-b').value = r();
+    if (state.numMode === 'three') $('num-c').value = r();
+    clearMethodErr();
+    refreshPreviews();
+    buzz(8);
+  });
+
+  $('chars-input').addEventListener('input', function () {
+    clearMethodErr();
+    refreshPreviews();
+  });
+  $('chars-input').addEventListener('keydown', onFieldEnter);
+
+  $('btn-share').addEventListener('click', shareRecord);
+  $('btn-copy').addEventListener('click', copyRecord);
+  $('btn-again').addEventListener('click', resetAll);
+
+  $('btn-history').addEventListener('click', openHistory);
+  $('history-close').addEventListener('click', closeHistory);
+  historyDialog.addEventListener('click', function (e) {
+    if (e.target === historyDialog) closeHistory();
+  });
+
+  /* ── 主题事件 ── */
+
+  document.querySelectorAll('[data-theme-choice]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyTheme(btn.getAttribute('data-theme-choice'), true);
+    });
+  });
+
+  if (themeMedia) {
+    const onSchemeChange = function () {
+      if (themePref === 'system') applyTheme('system', false);
+    };
+    if (themeMedia.addEventListener) themeMedia.addEventListener('change', onSchemeChange);
+    else if (themeMedia.addListener) themeMedia.addListener(onSchemeChange);
+  }
+
+  /* ── 设置事件 ── */
+
+  $('btn-settings').addEventListener('click', function () { openSettings('main'); });
+  $('settings-close').addEventListener('click', closeSettings);
+  $('settings-back').addEventListener('click', function () { showSettingsView('main'); });
+
+  $('settings-ai-row').addEventListener('click', function () {
+    showSettingsView('ai');
+    setTimeout(function () { $('ai-key').focus(); }, 40);
+  });
+
+  settingsDialog.addEventListener('click', function (e) {
+    if (e.target === settingsDialog) closeSettings();
+  });
+  settingsDialog.addEventListener('close', function () { cancelModelScan(); });
+
+  /* ── AI 事件 ── */
+
+  $('btn-ai-run').addEventListener('click', runAi);
+  $('btn-ai-settings').addEventListener('click', function () { openSettings('ai'); });
+
+  $('btn-ai-models').addEventListener('click', scanModels);
+  $('model-close').addEventListener('click', closeModelDialog);
+  $('model-search').addEventListener('input', renderModelList);
+  $('model-search').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault();
+      const first = document.querySelector('#model-list .model-opt');
+      if (first) chooseModel(first.getAttribute('data-model'));
+    }
+  });
+  modelDialog.addEventListener('click', function (e) {
+    if (e.target === modelDialog) closeModelDialog();
+  });
+  // 模型列表弹窗叠在设置弹窗之上：Esc 只关模型列表。捕获阶段拦下 Esc，
+  // 避免慢速扫描（超时用户激活）时两个对话框的关闭监听被编成一组、一起被关掉。
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modelDialog.open) {
+      e.preventDefault();
+      closeModelDialog();
+    }
+  }, true);
+  modelDialog.addEventListener('cancel', function (e) {
+    e.preventDefault();
+    closeModelDialog();
+  });
+
+  $('ai-follow-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (aiState.kind === 'follow' && aiState.running) {
+      stopFollow();
+      return;
+    }
+    askFollowUp();
+  });
+
+  $('ai-follow-input').addEventListener('input', autoGrowFollow);
+
+  $('ai-follow-input').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      if (aiState.kind === 'follow' && aiState.running) return;
+      askFollowUp();
+    }
+  });
+
+  $('ai-provider').addEventListener('change', function () {
+    cancelModelScan();
+    const p = AI.PRESETS[this.value];
+    if (p && this.value !== 'custom') {
+      $('ai-base').value = p.base;
+      $('ai-model').value = p.model;
+    }
+    $('ai-form-err').textContent = '';
+  });
+
+  $('ai-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const key = $('ai-key').value.trim();
+    const base = $('ai-base').value.trim();
+    const model = $('ai-model').value.trim();
+    const errEl = $('ai-form-err');
+    if (!key) {
+      errEl.textContent = '请填写 API Key。';
+      $('ai-key').focus();
+      return;
+    }
+    if (!/^https?:\/\//i.test(base)) {
+      errEl.textContent = '接口地址需要以 http:// 或 https:// 开头，例如 https://api.deepseek.com/v1';
+      $('ai-base').focus();
+      return;
+    }
+    if (!model) {
+      errEl.textContent = '请填写模型名称。';
+      $('ai-model').focus();
+      return;
+    }
+    AI.saveConfig({ provider: $('ai-provider').value, key: key, base: base, model: model });
+    refreshSettingsUi();
+    closeSettings();
+    if (aiState.running) {
+      if (aiState.kind === 'follow') stopFollow();
+      else stopAi();
+    }
+    refreshAiIdle();
+    toast('AI 设置已保存');
+  });
+
+  $('ai-clear').addEventListener('click', function () {
+    cancelModelScan();
+    AI.clearConfig();
+    if (aiState.running) {
+      if (aiState.kind === 'follow') stopFollow();
+      else stopAi();
+    }
+    fillAiForm();
+    refreshSettingsUi();
+    refreshAiIdle();
+    toast('已清除 AI 配置');
+  });
+
+  /* ── 手机端原生壳（Capacitor）：状态栏、返回键、系统分享 ── */
+
+  function handleNativeBack() {
+    if (modelDialog.open) { closeModelDialog(); return true; }
+    if (settingsDialog.open) { closeSettings(); return true; }
+    if (historyDialog.open) { closeHistory(); return true; }
+    const active = document.querySelector('.stage.is-active');
+    if (active && active.id === 'stage-result') {
+      showStage('ask');
+      return true;
+    }
+    return false;
+  }
+
+  function bindNativeShell() {
+    const P = nativePlugins();
+    if (!P) return;
+    if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) {
+      document.documentElement.classList.add('is-native');
+    }
+    pluginCall('StatusBar', 'setOverlaysWebView', { overlay: false });
+    syncStatusBar(resolvedTheme(themePref));
+    const bars = P.SystemBars;
+    if (bars && typeof bars.getInfo === 'function') {
+      try {
+        Promise.resolve(bars.getInfo({})).then(function (info) {
+          if (info && typeof info.sdkInt === 'number' && info.sdkInt !== nativeSdkInt) {
+            nativeSdkInt = info.sdkInt;
+            syncStatusBar(resolvedTheme(themePref));
+          }
+        }).catch(function () {});
+      } catch (e) {}
+    }
+    if (P.App && typeof P.App.addListener === 'function') {
+      try {
+        P.App.addListener('backButton', function () {
+          if (handleNativeBack()) return;
+          pluginCall('App', 'minimizeApp');
+        });
+      } catch (e) {}
+    }
+  }
+
+  if (navigator.share || (nativePlugins() && nativePlugins().Share)) $('btn-share').hidden = false;
+  applyTheme(readThemePref(), false);
+  bindNativeShell();
+  loadHistory();
+  syncTimeInputNow();
+  setMethod('time');
+  setNumMode('two');
+  updateGoState();
+  resetAiPanel();
+  refreshSettingsUi();
+
+  setInterval(function () {
+    if (!$('stage-ask').classList.contains('is-active')) return;
+    if (timeAuto && state.method === 'time') syncTimeInputNow();
+    refreshPreviews();
+  }, 15000);
+})();
+
+</script>
+  <script>
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  // 手机端（Capacitor WebView，https://localhost）不走 Service Worker，免得升级后读到旧缓存
+  if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) return;
+  if (location.hostname === 'localhost') return;
+  var secure = location.protocol === 'https:' || location.hostname === '127.0.0.1';
+  if (!secure) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+})();
+</script>
+</body>
+</html>

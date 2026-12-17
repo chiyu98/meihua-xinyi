@@ -1,0 +1,18 @@
+{
+  "appId": "com.meihua.xinyi",
+  "appName": "梅花心易",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#f4eee4"
+  },
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": false,
+      "style": "LIGHT",
+      "backgroundColor": "#f4eee4"
+    }
+  }
+}

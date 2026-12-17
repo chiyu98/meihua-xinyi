@@ -1,0 +1,24 @@
+{
+  "name": "梅花心易 · 梅花易数起卦",
+  "short_name": "梅花心易",
+  "description": "默念所问，依时、依数或依字起卦：梅花易数本互变三卦与体用生克解读。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4eee4",
+  "theme_color": "#f4eee4",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

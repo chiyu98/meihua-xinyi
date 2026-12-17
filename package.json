@@ -1,0 +1,54 @@
+{
+  "name": "meihua-xinyi",
+  "productName": "梅花心易",
+  "version": "0.1.0",
+  "description": "梅花心易 · 梅花易数时间、报数、字数起卦与体用断卦工具",
+  "main": "electron/main.js",
+  "author": "chiyu98",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable",
+    "bundle": "node data/bundle.mjs",
+    "android:sync": "node data/bundle.mjs && cap sync android",
+    "android:apk": "cd android && gradlew assembleRelease"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/app": "^6.0.3",
+    "@capacitor/cli": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "@capacitor/share": "^6.0.4",
+    "@capacitor/status-bar": "^6.0.3",
+    "electron": "^33.2.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.meihua.xinyi",
+    "productName": "梅花心易",
+    "artifactName": "meihua-xinyi-${version}.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "index.html",
+      "style.css",
+      "app.js",
+      "ai.js",
+      "meihua-core.js",
+      "hexagrams.js",
+      "icons/**/*",
+      "electron/**/*",
+      "build/icon.ico",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "build/icon.ico"
+    }
+  }
+}
